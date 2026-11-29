@@ -1,0 +1,10 @@
+{
+  "configSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "description": "Export the local customer installer.",
+  "id": "observa-edge-basic-openclaw",
+  "name": "Observa Edge Basic installer"
+}

@@ -1,0 +1,21 @@
+{
+  "description": "Offline installer for Observa Edge Basic on stock OpenClaw",
+  "engines": {
+    "node": "24.22.1"
+  },
+  "license": "SEE LICENSE IN DISTRIBUTION.md",
+  "name": "@mcphersonai/observa-edge-basic-openclaw",
+  "openclaw": {
+    "build": {
+      "openclawVersion": "2026.11.6"
+    },
+    "compat": {
+      "pluginApi": "2026.11.6"
+    },
+    "extensions": [
+      "./index.mjs"
+    ]
+  },
+  "type": "module",
+  "version": "1.2.0"
+}
