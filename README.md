@@ -4,6 +4,8 @@ Observa connects supported OpenClaw runtime events to local evidence and Hosted
 Observa. Version 0.8.1 (a security patch of 0.8.0) is qualified for **OpenClaw 2026.10.9** within the runtime,
 evidence and enforcement limits below; see `CANDIDATE-PROVENANCE.json`.
 
+Looking for local guardrails for an OpenClaw agent? Observa Edge Basic previews decisions in Shadow and enforces owner-approved rules on eight plugin routes in a dedicated profile. The observation connector and the Edge profile have separate runtime requirements. [Find the McPherson Governance Connector on ClawHub](https://clawhub.ai/mcphersonai/plugins/mcpherson-governance-openclaw) or [install the npm Edge release with guided Lite pairing](https://www.npmjs.com/package/@mcpherson-ai/observa-edge-basic-openclaw/v/1.3.0).
+
 ## Start here
 
 After installing the connector and starting your OpenClaw gateway:
