@@ -1,0 +1,72 @@
+{
+  "bin": {
+    "observa": "./observa.mjs",
+    "observa-openclaw": "./observa.mjs",
+    "observa-openclaw-ctl": "./plugins/openclaw-connector/connector-ctl.mjs",
+    "observa-pair": "./observa-pair.mjs"
+  },
+  "description": "McPherson Governance Connector with the offline Observa Edge installer for free Basic and optional Edge Standard.",
+  "engines": {
+    "node": ">=24.22.1 <25 || >=26.12.1"
+  },
+  "files": [
+    "plugins/",
+    "pairing/",
+    "observa-pair.mjs",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "LICENSE-CLARIFICATION-v0.7.4.md",
+    "LICENSE-V7-v0.8.0.md",
+    "openclaw.plugin.json",
+    "cli/",
+    "observa.mjs",
+    "observa-pair-legacy.mjs",
+    "edge/installer.tgz",
+    "DISTRIBUTION.md",
+    "EMBEDDED-SDK-TERMS.md",
+    "NOTICE-OBSERVA-LOCAL-NODE.txt",
+    "CHANGELOG.md"
+  ],
+  "keywords": [
+    "openclaw",
+    "governance",
+    "guardrails",
+    "enforcement",
+    "security",
+    "local-first"
+  ],
+  "license": "SEE LICENSE IN DISTRIBUTION.md",
+  "name": "@mcphersonai/mcpherson-governance-openclaw",
+  "openclaw": {
+    "build": {
+      "active": false,
+      "authority": "NONE",
+      "enforcement": "OFF",
+      "openclawVersion": "2026.10.9",
+      "receiptMode": "POST_HOOK",
+      "shadowMode": "SHADOW"
+    },
+    "compat": {
+      "pluginApi": "2026.10.9"
+    },
+    "extensions": [
+      "./plugins/openclaw-connector/plugin.mjs"
+    ]
+  },
+  "peerDependencies": {
+    "openclaw": "2026.10.9"
+  },
+  "peerDependenciesMeta": {
+    "openclaw": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "test": "node --test 'test/**/*.test.mjs'",
+    "verify:license": "node scripts/verify-license.mjs",
+    "verify:release": "node scripts/verify-license.mjs --artifact"
+  },
+  "type": "module",
+  "version": "0.11.0-rc.3"
+}

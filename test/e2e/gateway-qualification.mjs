@@ -14,7 +14,9 @@ import { createDiskHostedFixture } from './hosted-fixture.mjs';
 const profile = resolve(process.env.OBSERVA_LAB_PROFILE ?? '');
 assert.ok(profile.includes('/observa-qualification/openclaw-v080/'), 'explicit isolated lab profile required');
 const host = resolve(process.env.OBSERVA_LAB_OPENCLAW ?? '');
-assert.ok(host.includes('/observa-qualification/openclaw-v080/runtime/'));
+const labRoot = resolve(host.slice(0,host.indexOf('/runtime/')));
+assert.ok(host.startsWith(labRoot + '/runtime/') && labRoot.endsWith('/observa-qualification/openclaw-v080'));
+assert.ok(profile.startsWith(labRoot + '/'));
 const packageRoot = join(profile, 'npm/projects/mcphersonai-mcpherson-governance-openclaw-02bd18512c/node_modules/@mcphersonai/mcpherson-governance-openclaw');
 const { buildBundle } = await import(pathToFileURL(join(packageRoot, 'plugins/openclaw-connector/v7/packages/enforcement-core/index.mjs')));
 const state = join(profile, 'observa-state');
@@ -27,7 +29,7 @@ const approvalTarget = `approve-${suffix}.txt`;
 let operator;
 const record = value => appendFileSync(log, JSON.stringify({ at: new Date().toISOString(), ...value }) + '\n');
 for (const dir of [state, join(state, 'bound-synthetic'), join(profile, 'workspace'), join(profile, 'home')]) mkdirSync(dir, { recursive: true, mode: 0o700 });
-const env = { PATH: `${dirname(process.execPath)}:/Users/bmcpherson/observa-qualification/openclaw-v080/runtime/node_modules/.bin:/usr/bin:/bin:/usr/sbin:/sbin`, HOME: join(profile, 'home'), OPENCLAW_STATE_DIR: profile, LANG: 'en_US.UTF-8', CI: '1' };
+const env = { PATH: `${dirname(process.execPath)}:${join(labRoot,'runtime/node_modules/.bin')}:/usr/bin:/bin:/usr/sbin:/sbin`, HOME: join(profile, 'home'), OPENCLAW_STATE_DIR: profile, LANG: 'en_US.UTF-8', CI: '1' };
 const children = new Set();
 function command(args, label, timeout = 180000, entry = host) {
   const child = spawn(process.execPath, [entry, ...args], { cwd: profile, env, stdio: ['ignore', 'pipe', 'pipe'] }); children.add(child);
@@ -67,8 +69,8 @@ if (process.env.OBSERVA_LAB_HOSTED_SOURCE) {
   const credential = hosted.mint();
   assert.equal(existsSync(credentialPath(state)), false, 'use fresh isolated state for Hosted credential');
   installCredential(state, credential.token);
-  caFile = '/Users/bmcpherson/observa-qualification/openclaw-v080/evidence/tls/loopback.crt';
-  hostedServer = createHttpsServer({ key: readFileSync('/Users/bmcpherson/observa-qualification/openclaw-v080/evidence/tls/loopback.key'), cert: readFileSync(caFile) }, (req, res) => hosted.app.handler(req, res));
+  caFile = join(labRoot,'evidence/tls/loopback.crt');
+  hostedServer = createHttpsServer({ key: readFileSync(join(labRoot,'evidence/tls/loopback.key')), cert: readFileSync(caFile) }, (req, res) => hosted.app.handler(req, res));
   await new Promise((ok, reject) => { hostedServer.once('error', reject); hostedServer.listen(0, '127.0.0.1', ok); });
   hostedOrigin = `https://127.0.0.1:${hostedServer.address().port}`;
 }

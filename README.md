@@ -1,5 +1,16 @@
 # Observa local CLI — 0.8.1
 
+## WhatsApp prerelease candidate
+
+The bundled connector README contains an unversioned ClawHub command that resolves the current default release. For this candidate, use a fresh OpenClaw 2026.10.9 profile, review the declared capabilities, and install the verified 0.11.0-rc.3 archive.
+
+```sh
+printf '%s  %s\n' 'd29ced065a773137f9be4f716fff0698870a33c49e11d93bff4857e10b476b36' 'mcphersonai-mcpherson-governance-openclaw-0.11.0-rc.3.tgz' | shasum -a 256 -c - &&
+  openclaw plugins install './mcphersonai-mcpherson-governance-openclaw-0.11.0-rc.3.tgz' --force --accept-capabilities
+```
+
+The proposed connector 0.11.0-rc.3 embeds Edge 1.5.0-rc.3. Check the connector and Edge host versions separately before enabling the optional WhatsApp tool. Begin in Shadow and review the recipient binding before authorizing Guard. Public artifact availability is tracked in the release record. [Coordinated WhatsApp prerelease record](releases/0.11.0-rc.3/README.md)
+
 Observa connects supported OpenClaw runtime events to local evidence and Hosted
 Observa. Version 0.8.1 (a security patch of 0.8.0) is qualified for **OpenClaw 2026.10.9** within the runtime,
 evidence and enforcement limits below; see `CANDIDATE-PROVENANCE.json`.
@@ -88,7 +99,7 @@ The existing OpenClaw distribution channel is ClawHub's **code-plugin** package
 `@mcphersonai/mcpherson-governance-openclaw`. The established install command is:
 
 ```sh
-openclaw plugins install clawhub:@mcphersonai/mcpherson-governance-openclaw@0.8.1
+openclaw plugins install clawhub:@mcphersonai/mcpherson-governance-openclaw@0.8.1  # Historical 0.8.1 instructions
 ```
 
 Use the release's verified version and artifact identity when performing an
