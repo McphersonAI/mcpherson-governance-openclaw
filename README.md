@@ -4,7 +4,13 @@ Observa connects supported OpenClaw runtime events to local evidence and Hosted
 Observa. Version 0.8.1 (a security patch of 0.8.0) is qualified for **OpenClaw 2026.10.9** within the runtime,
 evidence and enforcement limits below; see `CANDIDATE-PROVENANCE.json`.
 
-Looking for local guardrails for an OpenClaw agent? Observa Edge Basic previews decisions in Shadow and enforces owner-approved rules on eight plugin routes in a dedicated profile. The observation connector and the Edge profile have separate runtime requirements. [Find the McPherson Governance Connector on ClawHub](https://clawhub.ai/mcphersonai/plugins/mcpherson-governance-openclaw) or [install the npm Edge release with guided Lite pairing](https://www.npmjs.com/package/@mcpherson-ai/observa-edge-basic-openclaw/v/1.3.0).
+Looking for local guardrails for an OpenClaw agent? Observa Edge Basic previews decisions in Shadow and enforces owner-approved rules on eight plugin routes in a dedicated profile. The observation connector and the Edge profile have separate runtime requirements. [Find the McPherson Governance Connector on ClawHub](https://clawhub.ai/mcphersonai/plugins/mcpherson-governance-openclaw) or [install the npm Edge release with guided Lite pairing](https://www.npmjs.com/package/@mcpherson-ai/observa-edge-basic-openclaw/v/1.4.1).
+
+## Optional WhatsApp prerelease
+
+The stable GitHub release is v0.8.1. The stable canonical ClawHub connector is 0.10.0, and the stable npm Edge package is 1.4.1. The WhatsApp prerelease is an explicit opt-in.
+
+For WhatsApp, select connector 0.11.0-rc.3 on OpenClaw 2026.10.9. It includes the matching Edge 1.5.0-rc.3 installer for OpenClaw 2026.11.6 with Node 24.22.1 on macOS ARM64. Use a fresh profile and verify the archive checksum before installation. The owner enrolls one individual recipient and previews the explicit tool in Shadow before authorizing Guard. OpenClaw qualification used controlled provider responses. [Pinned installation and checksums](https://github.com/McphersonAI/mcpherson-governance-openclaw/blob/v0.11.0-rc.3/releases/0.11.0-rc.3/README.md) · [GitHub prerelease assets](https://github.com/McphersonAI/mcpherson-governance-openclaw/releases/tag/v0.11.0-rc.3)
 
 ## Start here
 
