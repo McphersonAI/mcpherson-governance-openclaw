@@ -1,18 +1,27 @@
-# Observa local CLI — 0.8.1
+# McPherson Governance Connector for OpenClaw
+
+## OpenClaw Governance Connector 0.11.0
+
+This stable connector includes the exact OpenClaw Edge 1.5.0 npm installer. Use a fresh observation profile on OpenClaw 2026.10.9. The dedicated Edge profile runs separately on OpenClaw 2026.11.6 with Node 24.22.1. Pair Edge 1.5.0 only with Lite 0.4.3.
+
+- Connector SHA-256 `2dac48a2b4bd21e0f232be28868ea385e9619daad4020948c1f4ef3860179cc6`
+- Embedded Edge SHA-256 `7fbf8460e087317fc50b52cf5d7608f08bd46f7f351557905d736af7ca881aab`
+
+[Installation and migration guide](https://github.com/McphersonAI/mcpherson-governance-openclaw/tree/v0.11.0/release/connector-0.11.0/package) · [Verified archives](https://github.com/McphersonAI/mcpherson-governance-openclaw/releases/tag/v0.11.0) · [Canonical ClawHub listing](https://clawhub.ai/mcphersonai/plugins/mcpherson-governance-openclaw)
+
+**Keep production Standard installations pinned.** Migration with active production signatures is unverified. Leave existing connectors intact. Stop eligible Basic programs together, preserve keys, history and membership and verify readiness before resuming. The unchanged Edge launcher reports build 1.5.0-rc.3. Verify the npm package version using npm ls.
+
+OpenClaw covers five bounded file operations, fixed non-elevated printf and controlled Slack and Telegram tools on Apple silicon macOS and Ubuntu 24.04 x64. The optional controlled WhatsApp tool covers Apple silicon macOS. Live delivery and human acknowledgment are unverified. Invoice review remains unavailable on OpenClaw.
+
+## Historical CLI 0.8.1
+
+The repository root retains the older CLI. For current installation, use the versioned guide above.
 
 Observa connects supported OpenClaw runtime events to local evidence and Hosted
 Observa. Version 0.8.1 (a security patch of 0.8.0) is qualified for **OpenClaw 2026.10.9** within the runtime,
 evidence and enforcement limits below; see `CANDIDATE-PROVENANCE.json`.
 
-Looking for local guardrails for an OpenClaw agent? Observa Edge Basic previews decisions in Shadow and enforces owner-approved rules on eight plugin routes in a dedicated profile. The observation connector and the Edge profile have separate runtime requirements. [Find the McPherson Governance Connector on ClawHub](https://clawhub.ai/mcphersonai/plugins/mcpherson-governance-openclaw) or [install the npm Edge release with guided Lite pairing](https://www.npmjs.com/package/@mcpherson-ai/observa-edge-basic-openclaw/v/1.4.1).
-
-## Optional WhatsApp prerelease
-
-The stable GitHub release is v0.8.1. The stable canonical ClawHub connector is 0.10.0, and the stable npm Edge package is 1.4.1. The WhatsApp prerelease is an explicit opt-in.
-
-For WhatsApp, select connector 0.11.0-rc.3 on OpenClaw 2026.10.9. It includes the matching Edge 1.5.0-rc.3 installer for OpenClaw 2026.11.6 with Node 24.22.1 on macOS ARM64. Use a fresh profile and verify the archive checksum before installation. The owner enrolls one individual recipient and previews the explicit tool in Shadow before authorizing Guard. OpenClaw qualification used controlled provider responses. [Pinned installation and checksums](https://github.com/McphersonAI/mcpherson-governance-openclaw/blob/v0.11.0-rc.3/releases/0.11.0-rc.3/README.md) · [GitHub prerelease assets](https://github.com/McphersonAI/mcpherson-governance-openclaw/releases/tag/v0.11.0-rc.3)
-
-## Start here
+### Historical CLI setup
 
 After installing the connector and starting your OpenClaw gateway:
 

@@ -1,0 +1,176 @@
+{
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "agentId": {
+        "pattern": "^[A-Za-z0-9._:-]{1,96}$",
+        "type": "string"
+      },
+      "apiUrl": {
+        "pattern": "^https://",
+        "type": "string"
+      },
+      "boundNode": {
+        "additionalProperties": false,
+        "properties": {
+          "customerAuthorization": {
+            "const": false
+          },
+          "enabled": {
+            "default": false,
+            "type": "boolean"
+          },
+          "mode": {
+            "const": "SYNTHETIC"
+          }
+        },
+        "required": [
+          "enabled",
+          "mode",
+          "customerAuthorization"
+        ],
+        "type": "object"
+      },
+      "caFile": {
+        "type": "string"
+      },
+      "connectTimeoutMs": {
+        "maximum": 5000,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "deploymentId": {
+        "pattern": "^[A-Za-z0-9._:-]{1,96}$",
+        "type": "string"
+      },
+      "enabled": {
+        "default": false,
+        "type": "boolean"
+      },
+      "maxInFlight": {
+        "maximum": 4,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "maxQueue": {
+        "maximum": 16,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "observationBudgetMs": {
+        "maximum": 500,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "policyVersion": {
+        "minimum": 1,
+        "type": "integer"
+      },
+      "receiptDir": {
+        "type": "string"
+      },
+      "runtimeObservation": {
+        "additionalProperties": false,
+        "properties": {
+          "authority": {
+            "const": "NONE"
+          },
+          "automaticMappingActivation": {
+            "const": false
+          },
+          "discoverySource": {
+            "const": "ACTUAL_SUPPORTED_OPENCLAW_TOOL_HOOK"
+          },
+          "enforcement": {
+            "const": "OFF"
+          },
+          "mappingStatus": {
+            "const": "UNMAPPED"
+          },
+          "mode": {
+            "const": "SHADOW_METADATA_ONLY"
+          },
+          "profileBinding": {
+            "pattern": "^sha256:[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "schema": {
+            "const": "observa-runtime-observation-bootstrap/v1"
+          }
+        },
+        "required": [
+          "schema",
+          "mode",
+          "discoverySource",
+          "profileBinding",
+          "mappingStatus",
+          "authority",
+          "enforcement",
+          "automaticMappingActivation"
+        ],
+        "type": "object"
+      },
+      "stateDir": {
+        "type": "string"
+      },
+      "toolMetadata": {
+        "additionalProperties": {
+          "additionalProperties": false,
+          "properties": {
+            "actionClass": {
+              "pattern": "^[a-z][a-z0-9_]{0,63}$",
+              "type": "string"
+            },
+            "attachmentIndicator": {
+              "type": "boolean"
+            },
+            "dataSensitivityLabel": {
+              "type": "string"
+            },
+            "recipientCount": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "recipientType": {
+              "type": "string"
+            },
+            "resourceClass": {
+              "type": "string"
+            },
+            "reversibilityLabel": {
+              "type": "string"
+            },
+            "schemaHash": {
+              "pattern": "^sha256:[a-f0-9]{64}$",
+              "type": "string"
+            },
+            "schemaVersion": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "schemaVersion",
+            "schemaHash",
+            "actionClass"
+          ],
+          "type": "object"
+        },
+        "type": "object"
+      }
+    },
+    "type": "object"
+  },
+  "contracts": {
+    "tools": [
+      "mcpherson_connection_test",
+      "observa_bound_write"
+    ]
+  },
+  "description": "Observa native evidence adapter for OpenClaw 2026.10.9; enforcement disabled by default, optional isolated V7 synthetic binding.",
+  "id": "mcpherson-governance-connector",
+  "name": "McPherson Governance Connector",
+  "version": "0.11.0"
+}
