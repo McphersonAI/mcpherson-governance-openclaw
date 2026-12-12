@@ -1,5 +1,9 @@
 # Observa local CLI — 0.8.1
 
+## [Coordinated prerelease 0.11.0-rc.4](releases/0.11.0-rc.4/README.md)
+
+The connector bundles Edge 1.5.0-rc.7 for Lite 0.4.3-rc.9. Use the versioned archive and its checksum. Existing stable installations retain their previous choices.
+
 ## WhatsApp prerelease candidate
 
 The bundled connector README contains an unversioned ClawHub command that resolves the current default release. For this candidate, use a fresh OpenClaw 2026.10.9 profile, review the declared capabilities, and install the verified 0.11.0-rc.3 archive.

@@ -68,5 +68,5 @@
     "verify:release": "node scripts/verify-license.mjs --artifact"
   },
   "type": "module",
-  "version": "0.11.0-rc.3"
+  "version": "0.11.0-rc.4"
 }

@@ -2,15 +2,17 @@
 
 Use the canonical connector to install the matching Observa Edge release for OpenClaw.
 
-## Release candidate 0.11.0-rc.3
+## Release candidate 0.11.0-rc.4
 
-The outer connector loads on OpenClaw 2026.10.9. Its embedded Edge installer matches npm Edge 1.5.0-rc.3 byte for byte. WhatsApp qualification applies to the explicit Edge tool on OpenClaw 2026.11.6, Node 24.22.1 and macOS ARM64. The stock WhatsApp channel has a separate execution path.
+The outer connector loads on OpenClaw 2026.10.9. Its embedded Edge installer matches npm Edge 1.5.0-rc.7 byte for byte. WhatsApp qualification applies to the explicit Edge tool on OpenClaw 2026.11.6, Node 24.22.1 and macOS ARM64. The stock WhatsApp channel has a separate execution path.
+
+Pair only with Lite 0.4.3-rc.9. Check npm ls for Edge 1.5.0-rc.7. The embedded CLI build string remains 1.5.0-rc.3. The dedicated profile supports five bounded file operations, fixed non-elevated printf, and controlled Slack and Telegram tools. Invoice review is unavailable. No live delivery or human acknowledgment was verified.
 
 The gateway tool ran with controlled provider responses. The canonical ClawHub connector and corresponding GitHub prerelease use the same archive.
 
 Begin in Shadow to preview an action without dispatch. The installation owner can enable Guard from a permitted preview. Guard refuses an unapproved destination before sending. Messaging in this candidate uses local Basic policy.
 
-Check prerelease availability and the tested host before installing. [Release record](https://mcphersonai.com/releases#whatsapp-candidate) · [Runtime compatibility](https://mcphersonai.com/observa/compatibility#whatsapp-candidate)
+Check prerelease availability and the tested host before installing. [Release record](https://mcphersonai.com/releases) · [Runtime compatibility](https://mcphersonai.com/observa/compatibility)
 
 Free, accountless local governance for your AI agents.
 
@@ -30,24 +32,24 @@ Edge signs action records locally. Use `observa-edge inspect` to check the signa
 
 ## Install and try Basic
 
-Use the McPherson Governance Connector listing for current OpenClaw installs and updates. This distribution includes the observation connector for OpenClaw 2026.10.9 and an offline installer for Edge 1.5.0-rc.3. Use stock OpenClaw 2026.11.6 and Node 24.22.1 for the separate Edge profile on Apple silicon macOS or Ubuntu 24.04 x64. Supply Python 3 and a loopback model.
+Use the McPherson Governance Connector listing for current OpenClaw installs and updates. This distribution includes the observation connector for OpenClaw 2026.10.9 and an offline installer for Edge 1.5.0-rc.7. Use stock OpenClaw 2026.11.6 and Node 24.22.1 for the separate Edge profile on Apple silicon macOS or Ubuntu 24.04 x64. Supply Python 3 and a loopback model.
 
-The bundled connector README contains an unversioned ClawHub command that resolves the current default release. For this candidate, use a fresh OpenClaw 2026.10.9 profile, review the declared capabilities, and install the verified 0.11.0-rc.3 archive.
+The bundled connector README contains an unversioned ClawHub command that resolves the current default release. For this candidate, use a fresh OpenClaw 2026.10.9 profile, review the declared capabilities, and install the verified 0.11.0-rc.4 archive.
 
 ```sh
-shasum -a 256 -c mcphersonai-mcpherson-governance-openclaw-0.11.0-rc.3.tgz.sha256 &&
-  openclaw plugins install './mcphersonai-mcpherson-governance-openclaw-0.11.0-rc.3.tgz' --force --accept-capabilities
+shasum -a 256 -c mcphersonai-mcpherson-governance-openclaw-0.11.0-rc.4.tgz.sha256 &&
+  openclaw plugins install './mcphersonai-mcpherson-governance-openclaw-0.11.0-rc.4.tgz' --force --accept-capabilities
 openclaw plugins inspect mcpherson-governance-connector
 ```
 
 Use a fresh profile for this candidate check. The local-archive install flag also permits replacement when a plugin already exists.
 
-Find `edge/installer.tgz` under the installed package root. Copy it to the Edge environment as `mcpherson-ai-observa-edge-basic-openclaw-1.5.0-rc.3.tgz`. Verify SHA-256 `4a38c901c44d8c1e93634a7ada1d13b0d7d53142d284c6873bb205a353bc9de1`. With the pinned Edge runtime on PATH, install in a user-owned prefix outside the workspace.
+Find `edge/installer.tgz` under the installed package root. Copy it to the Edge environment as `mcpherson-ai-observa-edge-basic-openclaw-1.5.0-rc.7.tgz`. Verify SHA-256 `c901032cba42aa42dc2ffbdfc7c55be5e81b10cf66d656ccc865127745f42102`. With the pinned Edge runtime on PATH, install in a user-owned prefix outside the workspace.
 
 ```sh
 umask 077
-prefix="$HOME/.local/observa-edge-1.5.0-rc.3"
-npm install --offline --ignore-scripts --no-audit --no-fund --global --prefix "$prefix" ./mcpherson-ai-observa-edge-basic-openclaw-1.5.0-rc.3.tgz
+prefix="$HOME/.local/observa-edge-1.5.0-rc.7"
+npm install --offline --ignore-scripts --no-audit --no-fund --global --prefix "$prefix" ./mcpherson-ai-observa-edge-basic-openclaw-1.5.0-rc.7.tgz
 export PATH="$prefix/bin:$PATH"
 observa-edge sample "$HOME/edge-tour"
 ```
@@ -163,8 +165,8 @@ The existing OpenClaw distribution channel is ClawHub's **code-plugin** package
 `@mcphersonai/mcpherson-governance-openclaw`. The established install command is:
 
 ```sh
-shasum -a 256 -c mcphersonai-mcpherson-governance-openclaw-0.11.0-rc.3.tgz.sha256 &&
-  openclaw plugins install './mcphersonai-mcpherson-governance-openclaw-0.11.0-rc.3.tgz' --force --accept-capabilities
+shasum -a 256 -c mcphersonai-mcpherson-governance-openclaw-0.11.0-rc.4.tgz.sha256 &&
+  openclaw plugins install './mcphersonai-mcpherson-governance-openclaw-0.11.0-rc.4.tgz' --force --accept-capabilities
 ```
 
 Use the release's verified version and artifact identity when performing an

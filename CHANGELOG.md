@@ -1,5 +1,9 @@
 # Changelog
 
+## [Coordinated prerelease 0.11.0-rc.4](releases/0.11.0-rc.4/README.md)
+
+The connector bundles Edge 1.5.0-rc.7 for Lite 0.4.3-rc.9. Use the versioned archive and its checksum. Existing stable installations retain their previous choices.
+
 ## 0.11.0-rc.3 · prerelease candidate
 
 The outer connector loads on OpenClaw 2026.10.9. Its embedded Edge installer matches npm Edge 1.5.0-rc.3 byte for byte. WhatsApp qualification applies to the explicit Edge tool on OpenClaw 2026.11.6, Node 24.22.1 and macOS ARM64. The stock WhatsApp channel has a separate execution path.
