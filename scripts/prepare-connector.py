@@ -10,7 +10,7 @@ def require(ok, reason):
     if not ok:
         raise ValueError(reason)
 
-def stage(source, installer, expected, out, fixture=False, key_sha256=None):
+def stage(source, installer, expected, out, fixture=False):
     require(not out.exists() and not out.is_symlink(), 'choose a new output directory')
     require(source.resolve() not in out.resolve().parents, 'output inside historical package')
     digest = lambda data: hashlib.sha256(data).hexdigest()
@@ -28,16 +28,19 @@ def stage(source, installer, expected, out, fixture=False, key_sha256=None):
                 manifest['version'] == '1.6.0' and manifest['publishConfig']['tag'] == 'latest', 'wrong Edge identity')
         require('package/compatibility.mjs' in names, 'missing compatibility verifier')
         verifier = t.extractfile('package/compatibility.mjs').read()
-        import re, base64
-        lines = re.findall(rb'^const authority = (.*);$', verifier, re.M)
-        require(len(lines) == 1, 'missing authority')
-        authority = json.loads(lines[0])
-        require(authority and set(authority) == {'keyId','scope','spki','epoch'} and
-                authority['scope'] == ('isolated' if fixture else 'stable'), 'wrong signing scope')
-        public = base64.urlsafe_b64decode(authority['spki']+'=')
-        require(len(public)==44 and public[:12].hex()=='302a300506032b6570032100', 'wrong public key format')
-        if not fixture:
-            require(digest(public)==key_sha256, 'independent compatibility public key digest required')
+        import re
+        contract = manifest.get('observaInterop', {})
+        require(contract.get('schema') == 'observa.interoperability/1' and
+                contract.get('role') == 'openclaw' and contract.get('version') == manifest['version'] and
+                contract.get('name') == manifest['name'] and
+                contract.get('profiles') == [dict(runtime='openclaw/2026.11.6',route='q51_file_write',
+                    contract='observa-stock-request-path-write/1',preset='file-sha256/1')], 'wrong interoperability profile')
+        require('package/loop/foundation/sdk/contracts/interoperability.mjs' in names, 'missing profile validator')
+        lines = re.findall(rb'^const registryKey = (.*);$', verifier, re.M)
+        require(len(lines) == 1, 'missing registry verifier')
+        key = json.loads(lines[0])
+        require(key['keyid'] == ('isolated-npm' if fixture else
+                'SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U'), 'wrong distribution scope')
     shutil.copytree(source, out)
     for root in (out, out / 'plugins/openclaw-connector'):
         for name in ('package.json', 'openclaw.plugin.json'):
@@ -65,12 +68,10 @@ def stage(source, installer, expected, out, fixture=False, key_sha256=None):
     if fixture:
         guide.write_text('ISOLATED TEST ONLY. Never distribute.\n\n'+guide.read_text())
     else:
-        guide.write_text('Verify the stable compatibility public key SHA-256 '+key_sha256+
-            ' against the owner release record. Follow the Edge offline import guide for each pair. '
-            'Recheck at installation, pairing, package updates and trust changes. '
-            'An unchanged qualified pair needs no scheduled renewal. Offline installations cannot '
-            'discover revocations until informed. Apply signed restrictions when received. '
-            'Stop on failure and retain all membership and evidence.\n\n'+guide.read_text())
+        guide.write_text('The first pairing checks the exact installed Edge and Lite files against npm registry signatures. '
+            'If the proof is absent from the local cache, pairing needs one registry lookup for that build. '
+            'The embedded installer by itself does not authenticate the peer. After verification, unchanged pairs work offline without renewal. '
+            'Offline installations cannot discover new restrictions on their own. Stop on any failed check and retain all membership and evidence.\n\n'+guide.read_text())
     changes = out / 'CHANGELOG.md'
     changes.write_text('# Changelog\n\n## 0.12.0\n\nBundles Edge 1.6.0 for independent compatibility checks. Preserve existing installations.\n\n'+changes.read_text().split('\n',1)[1])
 
@@ -80,6 +81,5 @@ if __name__ == '__main__':
     parser.add_argument('sha256')
     parser.add_argument('output', type=Path)
     parser.add_argument('--fixture', action='store_true', help='local isolated tests only')
-    parser.add_argument('--key-sha256', help='independently verified public key fingerprint')
     args = parser.parse_args()
-    stage(Path(__file__).resolve().parents[1]/'release/connector-0.11.0/package',args.installer,args.sha256,args.output,args.fixture,args.key_sha256)
+    stage(Path(__file__).resolve().parents[1]/'release/connector-0.11.0/package',args.installer,args.sha256,args.output,args.fixture)
