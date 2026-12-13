@@ -240,3 +240,8 @@ set in `plugins/openclaw-connector/v7/PROVENANCE.json` is covered by the explici
 Apache-2.0 grant in `LICENSE-V7-v0.8.0.md`. The grant does not extend to separately
 distributed private Hosted services, commercial control-plane code or unreleased
 SDK software.
+
+
+## Unreleased invoice adapter
+
+The private packaging check requires the optional Basic invoice review tool in the exact embedded Edge installer. The stable connector remains unchanged. No production Standard migration or new Lite source reader is qualified.

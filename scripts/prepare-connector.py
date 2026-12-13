@@ -23,6 +23,11 @@ def stage(source, installer, expected, out, fixture=False):
     with tarfile.open(fileobj=io.BytesIO(data), mode='r:gz') as t:
         names = t.getnames()
         require(len(names) == len(set(names)) and all(m.isfile() for m in t), 'ambiguous members')
+        require({'package/invoice/index.mjs','package/invoice/profile.mjs','package/invoice/owner.mjs',
+                 'package/invoice/policy.mjs','package/invoice/openclaw.plugin.json'} <= set(names), 'invoice adapter missing')
+        invoice = json.load(t.extractfile('package/invoice/openclaw.plugin.json'))
+        require(invoice.get('id') == 'observa-invoice' and
+                invoice.get('contracts', {}).get('tools') == ['set_record_reviewed'], 'unexpected invoice contract')
         manifest = json.load(t.extractfile('package/package.json'))
         require(manifest['name'] == '@mcpherson-ai/observa-edge-basic-openclaw' and
                 manifest['version'] == '1.6.0' and manifest['publishConfig']['tag'] == 'latest', 'wrong Edge identity')
@@ -65,7 +70,7 @@ def stage(source, installer, expected, out, fixture=False):
     require(expected in instructions and digest(old.read_bytes()) not in instructions, 'guide digest drift')
     guide.write_text('# Governance Connector 0.12.0\n\nThis staged connector embeds OpenClaw Edge 1.6.0. Check the accepted archive SHA-256 before installation.\n\n'
         + expected + '\n\nUse a fresh observation profile on OpenClaw 2026.10.9. Keep Edge on its separate 2026.11.6 profile. '
-        'Keep production Standard pinned. OpenClaw invoice review remains unavailable. '
+        'Keep production Standard pinned. The optional Basic invoice tool is scoped to an owner-enrolled local SQLite invoice on a separate Edge profile. It does not add a Lite reader. '
         'Use only an authenticated, owner-approved pairing with a qualified Lite version. Never infer compatibility from version numbers.\n\n'+instructions)
     if fixture:
         guide.write_text('ISOLATED TEST ONLY. Never distribute.\n\n'+guide.read_text())
@@ -75,7 +80,7 @@ def stage(source, installer, expected, out, fixture=False):
             'The embedded installer by itself does not authenticate the peer. After verification, unchanged pairs work offline without renewal. '
             'Offline installations cannot discover new restrictions on their own. Stop on any failed check and retain all membership and evidence.\n\n'+guide.read_text())
     changes = out / 'CHANGELOG.md'
-    changes.write_text('# Changelog\n\n## 0.12.0\n\nBundles Edge 1.6.0 for independent compatibility checks. Preserve existing installations.\n\n'+changes.read_text().split('\n',1)[1])
+    changes.write_text('# Changelog\n\n## 0.12.0\n\nBundles Edge 1.6.0 with the optional Basic invoice tool. Preserve existing installations.\n\n'+changes.read_text().split('\n',1)[1])
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
