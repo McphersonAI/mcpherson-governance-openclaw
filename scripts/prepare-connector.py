@@ -67,7 +67,10 @@ def stage(source, installer, expected, out, fixture=False, key_sha256=None):
     else:
         guide.write_text('Verify the stable compatibility public key SHA-256 '+key_sha256+
             ' against the owner release record. Follow the Edge offline import guide for each pair. '
-            'Refresh before expiry. Stop on failure and retain all membership and evidence.\n\n'+guide.read_text())
+            'Recheck at installation, pairing, package updates and trust changes. '
+            'An unchanged qualified pair needs no scheduled renewal. Offline installations cannot '
+            'discover revocations until informed. Apply signed restrictions when received. '
+            'Stop on failure and retain all membership and evidence.\n\n'+guide.read_text())
     changes = out / 'CHANGELOG.md'
     changes.write_text('# Changelog\n\n## 0.12.0\n\nBundles Edge 1.6.0 for independent compatibility checks. Preserve existing installations.\n\n'+changes.read_text().split('\n',1)[1])
 
