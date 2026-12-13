@@ -10,7 +10,7 @@ def require(ok, reason):
     if not ok:
         raise ValueError(reason)
 
-def stage(source, installer, expected, out, fixture=False, root_sha256=None):
+def stage(source, installer, expected, out, fixture=False, key_sha256=None):
     require(not out.exists() and not out.is_symlink(), 'choose a new output directory')
     require(source.resolve() not in out.resolve().parents, 'output inside historical package')
     digest = lambda data: hashlib.sha256(data).hexdigest()
@@ -32,12 +32,12 @@ def stage(source, installer, expected, out, fixture=False, root_sha256=None):
         lines = re.findall(rb'^const authority = (.*);$', verifier, re.M)
         require(len(lines) == 1, 'missing authority')
         authority = json.loads(lines[0])
-        require(authority and set(authority) == {'root','scope'} and
+        require(authority and set(authority) == {'keyId','scope','spki','epoch'} and
                 authority['scope'] == ('isolated' if fixture else 'stable'), 'wrong signing scope')
-        root = base64.urlsafe_b64decode(authority['root']+'=')
-        require(len(root)==44 and root[:12].hex()=='302a300506032b6570032100', 'wrong root format')
+        public = base64.urlsafe_b64decode(authority['spki']+'=')
+        require(len(public)==44 and public[:12].hex()=='302a300506032b6570032100', 'wrong public key format')
         if not fixture:
-            require(digest(root)==root_sha256, 'independent public root digest required')
+            require(digest(public)==key_sha256, 'independent compatibility public key digest required')
     shutil.copytree(source, out)
     for root in (out, out / 'plugins/openclaw-connector'):
         for name in ('package.json', 'openclaw.plugin.json'):
@@ -65,7 +65,7 @@ def stage(source, installer, expected, out, fixture=False, root_sha256=None):
     if fixture:
         guide.write_text('ISOLATED TEST ONLY. Never distribute.\n\n'+guide.read_text())
     else:
-        guide.write_text('Verify the stable public root SHA-256 '+root_sha256+
+        guide.write_text('Verify the stable compatibility public key SHA-256 '+key_sha256+
             ' against the owner release record. Follow the Edge offline import guide for each pair. '
             'Refresh before expiry. Stop on failure and retain all membership and evidence.\n\n'+guide.read_text())
     changes = out / 'CHANGELOG.md'
@@ -77,6 +77,6 @@ if __name__ == '__main__':
     parser.add_argument('sha256')
     parser.add_argument('output', type=Path)
     parser.add_argument('--fixture', action='store_true', help='local isolated tests only')
-    parser.add_argument('--root-sha256', help='independently verified public key fingerprint')
+    parser.add_argument('--key-sha256', help='independently verified public key fingerprint')
     args = parser.parse_args()
-    stage(Path(__file__).resolve().parents[1]/'release/connector-0.11.0/package',args.installer,args.sha256,args.output,args.fixture,args.root_sha256)
+    stage(Path(__file__).resolve().parents[1]/'release/connector-0.11.0/package',args.installer,args.sha256,args.output,args.fixture,args.key_sha256)
