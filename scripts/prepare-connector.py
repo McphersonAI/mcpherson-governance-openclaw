@@ -10,12 +10,13 @@ def require(ok, reason):
     if not ok:
         raise ValueError(reason)
 
-def stage(source, installer, expected, out):
+def stage(source, installer, expected, out, fixture=False, root_sha256=None):
     require(not out.exists() and not out.is_symlink(), 'choose a new output directory')
     require(source.resolve() not in out.resolve().parents, 'output inside historical package')
     digest = lambda data: hashlib.sha256(data).hexdigest()
     old = source / 'edge/installer.tgz'
     require(digest(old.read_bytes()) == '7fbf8460e087317fc50b52cf5d7608f08bd46f7f351557905d736af7ca881aab', 'baseline mismatch')
+    require(installer.is_file() and not installer.is_symlink(), 'regular installer required')
     data = installer.read_bytes()
     require(digest(data) == expected, 'archive mismatch')
     import io
@@ -26,6 +27,17 @@ def stage(source, installer, expected, out):
         require(manifest['name'] == '@mcpherson-ai/observa-edge-basic-openclaw' and
                 manifest['version'] == '1.6.0' and manifest['publishConfig']['tag'] == 'latest', 'wrong Edge identity')
         require('package/compatibility.mjs' in names, 'missing compatibility verifier')
+        verifier = t.extractfile('package/compatibility.mjs').read()
+        import re, base64
+        lines = re.findall(rb'^const authority = (.*);$', verifier, re.M)
+        require(len(lines) == 1, 'missing authority')
+        authority = json.loads(lines[0])
+        require(authority and set(authority) == {'root','scope'} and
+                authority['scope'] == ('isolated' if fixture else 'stable'), 'wrong signing scope')
+        root = base64.urlsafe_b64decode(authority['root']+'=')
+        require(len(root)==44 and root[:12].hex()=='302a300506032b6570032100', 'wrong root format')
+        if not fixture:
+            require(digest(root)==root_sha256, 'independent public root digest required')
     shutil.copytree(source, out)
     for root in (out, out / 'plugins/openclaw-connector'):
         for name in ('package.json', 'openclaw.plugin.json'):
@@ -50,6 +62,12 @@ def stage(source, installer, expected, out):
         + expected + '\n\nUse a fresh observation profile on OpenClaw 2026.10.9. Keep Edge on its separate 2026.11.6 profile. '
         'Keep production Standard pinned. OpenClaw invoice review remains unavailable. '
         'Use only an authenticated, owner-approved pairing with a qualified Lite version. Never infer compatibility from version numbers.\n\n'+instructions)
+    if fixture:
+        guide.write_text('ISOLATED TEST ONLY. Never distribute.\n\n'+guide.read_text())
+    else:
+        guide.write_text('Verify the stable public root SHA-256 '+root_sha256+
+            ' against the owner release record. Follow the Edge offline import guide for each pair. '
+            'Refresh before expiry. Stop on failure and retain all membership and evidence.\n\n'+guide.read_text())
     changes = out / 'CHANGELOG.md'
     changes.write_text('# Changelog\n\n## 0.12.0\n\nBundles Edge 1.6.0 for independent compatibility checks. Preserve existing installations.\n\n'+changes.read_text().split('\n',1)[1])
 
@@ -58,5 +76,7 @@ if __name__ == '__main__':
     parser.add_argument('installer', type=Path)
     parser.add_argument('sha256')
     parser.add_argument('output', type=Path)
+    parser.add_argument('--fixture', action='store_true', help='local isolated tests only')
+    parser.add_argument('--root-sha256', help='independently verified public key fingerprint')
     args = parser.parse_args()
-    stage(Path(__file__).resolve().parents[1]/'release/connector-0.11.0/package',args.installer,args.sha256,args.output)
+    stage(Path(__file__).resolve().parents[1]/'release/connector-0.11.0/package',args.installer,args.sha256,args.output,args.fixture,args.root_sha256)
