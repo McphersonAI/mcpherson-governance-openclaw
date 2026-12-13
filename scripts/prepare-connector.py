@@ -41,6 +41,8 @@ def stage(source, installer, expected, out, fixture=False):
         key = json.loads(lines[0])
         require(key['keyid'] == ('isolated-npm' if fixture else
                 'SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U'), 'wrong distribution scope')
+        if not fixture:
+            require(key['key'] == 'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEY6Ya7W++7aUPzvMTrezH6Ycx3c+HOKYCcNGybJZSCJq/fd7Qa8uuAKtdIkUQtQiEKERhAmE5lMMJhP8OkDOa2g==', 'registry verifier mismatch')
     shutil.copytree(source, out)
     for root in (out, out / 'plugins/openclaw-connector'):
         for name in ('package.json', 'openclaw.plugin.json'):
