@@ -25,3 +25,8 @@ Adds the optional governed WhatsApp plaintext tool for one enrolled individual. 
 ## 0.8.1 · prior GitHub release
 
 The prior release and its original installation instructions remain available. [Historical GitHub release](https://github.com/McphersonAI/mcpherson-governance-openclaw/releases/tag/v0.8.1)
+
+
+## Unreleased invoice adapter
+
+The private packaging check requires the optional Basic invoice review tool in the exact embedded Edge installer. The stable connector remains unchanged. No production Standard migration or new Lite source reader is qualified.
