@@ -20,9 +20,9 @@ Use a fresh observation profile on OpenClaw 2026.10.9. Run Edge separately on Op
 
 ## Setting up a new installation
 
-Use the numbered release above. Keep the observation host separate from the Edge installation. Start in Shadow. For new, unpaired directory profiles, use `observa-edge subscription targets --directory-scopes` on the selected Edge profile to review the locally authorized folders, actions and permanent exceptions before subscribing. The Workflow Permissions Manager can narrow these permissions. It cannot extend the local enrollment. WhatsApp uses a separate local profile for up to eight individual recipients. Review the effective policy and approve it for that installation. Wait for the local signature check and acknowledgment before deciding whether to enable Guard.
+Use the numbered release above. Keep the observation host separate from the Edge installation. Start in Shadow. For new, unpaired directory profiles, replace `tour` with the new profile name in both commands. Use `observa-edge subscription targets --profile tour --directory-scopes` on the selected Edge profile to review the locally authorized folders, actions and permanent exceptions before subscribing. Confirm all four actions locally and run `observa-edge upgrade --profile tour` for that same profile. The Workflow Permissions Manager can narrow these permissions. It cannot extend the local enrollment. WhatsApp uses a separate local profile for up to eight individual recipients. Review the effective policy and approve it for that installation. Wait for the local signature check and acknowledgment before deciding whether to enable Guard.
 
-Standard costs $9.99 per month per product per installation. Lite is optional and purchased separately. Keep existing subscriptions and profiles in place. Check the [previous release](https://github.com/McphersonAI/mcpherson-governance-openclaw/tree/v0.11.0) for its original setup and migration limits.
+Standard costs $9.99 per month per product per installation. Lite Basic is free. Lite Standard is optional and billed separately. Keep existing subscriptions and profiles in place. Check the [previous release](https://github.com/McphersonAI/mcpherson-governance-openclaw/tree/v0.11.0) for its original setup and migration limits.
 
 ## Historical CLI 0.8.1
 
@@ -108,10 +108,9 @@ Known limitations:
   `argument_digest_key_unavailable`) until the file is valid again or an operator
   removes it so a new key is created; an invalid file is never silently replaced.
 
-## Installation and CLI collisions
+## Historical 0.8.1 installation and CLI collisions
 
-The existing OpenClaw distribution channel is ClawHub's **code-plugin** package
-`@mcphersonai/mcpherson-governance-openclaw`. The established install command is:
+For a new installation, use the [verified 0.12.0 release](https://github.com/McphersonAI/mcpherson-governance-openclaw/releases/tag/v0.12.0). The following command records the original 0.8.1 setup for historical reference only.
 
 ```sh
 openclaw plugins install clawhub:@mcphersonai/mcpherson-governance-openclaw@0.8.1
