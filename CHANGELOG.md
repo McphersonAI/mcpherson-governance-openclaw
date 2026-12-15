@@ -4,6 +4,20 @@
 
 The connector and Edge have separate versions. Check the exact installer digest in the release notes before use. A newer standalone Edge does not replace the copy in an existing connector. Check compatibility at installation, pairing, package updates and trust changes. Offline installations cannot discover new revocations on their own. Stop affected operations when a restriction becomes known. Verify each existing Lite membership in both directions. Stop on any mismatch and retain the installed programs and evidence. Keep production Standard installations pinned.
 
+## Governance Connector 0.12.0
+
+This stable connector embeds OpenClaw Edge 1.6.0. The [GitHub archive](https://github.com/McphersonAI/mcpherson-governance-openclaw/releases/tag/v0.12.0) is identical to the [ClawHub release](https://clawhub.ai/mcphersonai/plugins/mcpherson-governance-openclaw). Use the release archive for installation. The repository root retains an older CLI for historical reference.
+
+Use a fresh observation profile on OpenClaw 2026.10.9. Run Edge separately on OpenClaw 2026.11.6 with Node 24.22.1. The optional Basic invoice tool covers only the enrolled local invoice review. Directory controls require an unpaired profile. Lite 0.5.0 can separately verify supported sources. Only the exact-file write route supports paired file-digest verification here. Messaging responses cannot prove delivery.
+
+**Keep existing production Standard installations pinned.** Active production-signed migration remains unverified. Stop before changing existing profiles. Retain identities, keys, policies, evidence and membership. Verify the exact installed files, official distribution and supported source before authorizing any new pairing. Review in Shadow before enabling Guard locally.
+
+- Connector SHA-256 `89b25d28e45c738913c0a41ac52291b0f7d04dafda3c018d186a1ae33fe1ec16`
+- Embedded Edge SHA-256 `3de1c4f66e598d2565629ac262e21353ef8ee48bbc7eb6b630b8f42244515e09`
+- Source commit `bfc1f41c96ac924b7fb02073ccdab9375dadf81b`
+
+[OpenClaw guide](https://mcphersonai.com/observa/openclaw) · [Compatibility matrix](https://mcphersonai.com/observa/compatibility)
+
 ## OpenClaw Governance Connector 0.11.0
 
 This stable connector includes the exact OpenClaw Edge 1.5.0 npm installer. Use a fresh observation profile on OpenClaw 2026.10.9. The dedicated Edge profile runs separately on OpenClaw 2026.11.6 with Node 24.22.1. Pair Edge 1.5.0 only with Lite 0.4.3.
