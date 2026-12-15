@@ -4,18 +4,25 @@
 
 The connector and Edge have separate versions. Check the exact installer digest in the release notes before use. A newer standalone Edge does not replace the copy in an existing connector. Check compatibility at installation, pairing, package updates and trust changes. Offline installations cannot discover new revocations on their own. Stop affected operations when a restriction becomes known. Verify each existing Lite membership in both directions. Stop on any mismatch and retain the installed programs and evidence. Keep production Standard installations pinned.
 
-## OpenClaw Governance Connector 0.11.0
+## Governance Connector 0.12.0
 
-This stable connector includes the exact OpenClaw Edge 1.5.0 npm installer. Use a fresh observation profile on OpenClaw 2026.10.9. The dedicated Edge profile runs separately on OpenClaw 2026.11.6 with Node 24.22.1. Pair Edge 1.5.0 only with Lite 0.4.3.
+This stable connector embeds OpenClaw Edge 1.6.0. The [GitHub archive](https://github.com/McphersonAI/mcpherson-governance-openclaw/releases/tag/v0.12.0) is identical to the [ClawHub release](https://clawhub.ai/mcphersonai/plugins/mcpherson-governance-openclaw). Use the release archive for installation. The repository root retains an older CLI for historical reference.
 
-- Connector SHA-256 `2dac48a2b4bd21e0f232be28868ea385e9619daad4020948c1f4ef3860179cc6`
-- Embedded Edge SHA-256 `7fbf8460e087317fc50b52cf5d7608f08bd46f7f351557905d736af7ca881aab`
+Use a fresh observation profile on OpenClaw 2026.10.9. Run Edge separately on OpenClaw 2026.11.6 with Node 24.22.1. The optional Basic invoice tool covers only the enrolled local invoice review. Directory controls require an unpaired profile. Lite 0.5.0 can separately verify supported sources. Only the exact-file write route supports paired file-digest verification here. Messaging responses cannot prove delivery.
 
-[Installation and migration guide](https://github.com/McphersonAI/mcpherson-governance-openclaw/tree/v0.11.0/release/connector-0.11.0/package) · [Verified archives](https://github.com/McphersonAI/mcpherson-governance-openclaw/releases/tag/v0.11.0) · [Canonical ClawHub listing](https://clawhub.ai/mcphersonai/plugins/mcpherson-governance-openclaw)
+**Keep existing production Standard installations pinned.** Active production-signed migration remains unverified. Stop before changing existing profiles. Retain identities, keys, policies, evidence and membership. Verify the exact installed files, official distribution and supported source before authorizing any new pairing. Review in Shadow before enabling Guard locally.
 
-**Keep production Standard installations pinned.** Migration with active production signatures is unverified. Leave existing connectors intact. Stop eligible Basic programs together, preserve keys, history and membership and verify readiness before resuming. The unchanged Edge launcher reports build 1.5.0-rc.3. Verify the npm package version using npm ls.
+- Connector SHA-256 `89b25d28e45c738913c0a41ac52291b0f7d04dafda3c018d186a1ae33fe1ec16`
+- Embedded Edge SHA-256 `3de1c4f66e598d2565629ac262e21353ef8ee48bbc7eb6b630b8f42244515e09`
+- Source commit `bfc1f41c96ac924b7fb02073ccdab9375dadf81b`
 
-OpenClaw covers five bounded file operations, fixed non-elevated printf and controlled Slack and Telegram tools on Apple silicon macOS and Ubuntu 24.04 x64. The optional controlled WhatsApp tool covers Apple silicon macOS. Live delivery and human acknowledgment are unverified. Invoice review remains unavailable on OpenClaw.
+[OpenClaw guide](https://mcphersonai.com/observa/openclaw) · [Compatibility matrix](https://mcphersonai.com/observa/compatibility)
+
+## Setting up a new installation
+
+Use the numbered release above. Keep the observation host separate from the Edge installation. Start in Shadow. For new, unpaired directory profiles, replace `tour` with the new profile name in both commands. Use `observa-edge subscription targets --profile tour --directory-scopes` on the selected Edge profile to review the locally authorized folders, actions and permanent exceptions before subscribing. Confirm all four actions locally and run `observa-edge upgrade --profile tour` for that same profile. The Workflow Permissions Manager can narrow these permissions. It cannot extend the local enrollment. WhatsApp uses a separate local profile for up to eight individual recipients. Review the effective policy and approve it for that installation. Wait for the local signature check and acknowledgment before deciding whether to enable Guard.
+
+Standard costs $9.99 per month per product per installation. Lite Basic is free. Lite Standard is optional and billed separately. Keep existing subscriptions and profiles in place. Check the [previous release](https://github.com/McphersonAI/mcpherson-governance-openclaw/tree/v0.11.0) for its original setup and migration limits.
 
 ## Historical CLI 0.8.1
 
@@ -101,10 +108,9 @@ Known limitations:
   `argument_digest_key_unavailable`) until the file is valid again or an operator
   removes it so a new key is created; an invalid file is never silently replaced.
 
-## Installation and CLI collisions
+## Historical 0.8.1 installation and CLI collisions
 
-The existing OpenClaw distribution channel is ClawHub's **code-plugin** package
-`@mcphersonai/mcpherson-governance-openclaw`. The established install command is:
+For a new installation, use the [verified 0.12.0 release](https://github.com/McphersonAI/mcpherson-governance-openclaw/releases/tag/v0.12.0). The following command records the original 0.8.1 setup for historical reference only.
 
 ```sh
 openclaw plugins install clawhub:@mcphersonai/mcpherson-governance-openclaw@0.8.1
@@ -240,8 +246,3 @@ set in `plugins/openclaw-connector/v7/PROVENANCE.json` is covered by the explici
 Apache-2.0 grant in `LICENSE-V7-v0.8.0.md`. The grant does not extend to separately
 distributed private Hosted services, commercial control-plane code or unreleased
 SDK software.
-
-
-## Unreleased invoice adapter
-
-The private packaging check requires the optional Basic invoice review tool in the exact embedded Edge installer. The stable connector remains unchanged. No production Standard migration or new Lite source reader is qualified.
