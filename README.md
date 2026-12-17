@@ -4,17 +4,15 @@
 
 The connector and Edge have separate versions. Check the exact installer digest in the release notes before use. A newer standalone Edge does not replace the copy in an existing connector. Check compatibility at installation, pairing, package updates and trust changes. Offline installations cannot discover new revocations on their own. Stop affected operations when a restriction becomes known. Verify each existing Lite membership in both directions. Stop on any mismatch and retain the installed programs and evidence. Keep production Standard installations pinned.
 
-## Governance Connector 0.12.0
+## Governance Connector 0.13.0 and Edge Basic installer 1.7.0
 
-This stable connector embeds OpenClaw Edge 1.6.0. The [GitHub archive](https://github.com/McphersonAI/mcpherson-governance-openclaw/releases/tag/v0.12.0) is identical to the [ClawHub release](https://clawhub.ai/mcphersonai/plugins/mcpherson-governance-openclaw). Use the release archive for installation. The repository root retains an older CLI for historical reference.
+Both [ClawHub connector](https://clawhub.ai/mcphersonai/plugins/mcpherson-governance-openclaw) and [secondary installer](https://clawhub.ai/mcphersonai/plugins/observa-edge-basic-openclaw) deliver the same OpenClaw Edge Basic 1.7.0 archive as npm. Choose one route. Use the [release assets](https://github.com/McphersonAI/mcpherson-governance-openclaw/releases/tag/v0.13.0) and matching SHA-256 files. The repository root preserves the historical CLI.
 
-Use a fresh observation profile on OpenClaw 2026.10.9. Run Edge separately on OpenClaw 2026.11.6 with Node 24.22.1. The optional Basic invoice tool covers only the enrolled local invoice review. Directory controls require an unpaired profile. Lite 0.5.0 can separately verify supported sources. Only the exact-file write route supports paired file-digest verification here. Messaging responses cannot prove delivery.
+Use a fresh OpenClaw 2026.10.9 profile for the observation connector. Copy `edge/installer.tgz` from the installed connector into the separate Edge environment. Alternatively, use a fresh OpenClaw 2026.11.6 profile for the secondary plugin and run `openclaw observa-edge-installer ./mcpherson-ai-observa-edge-basic-openclaw-1.7.0.tgz` to export to a new file. Review capabilities before installing plugins. Both releases include instructions in README.md.
 
-**Keep existing production Standard installations pinned.** Active production-signed migration remains unverified. Stop before changing existing profiles. Retain identities, keys, policies, evidence and membership. Verify the exact installed files, official distribution and supported source before authorizing any new pairing. Review in Shadow before enabling Guard locally.
+Use Node 24.22.1 and OpenClaw 2026.11.6 for Edge. Verify Edge with `npm ls --global --depth=0` using the installation prefix. The 1.7.0 launcher still prints 1.6.0 with `--version`. The embedded Edge archive SHA-256 is `8d91734ee064af242f73c57f716d770fbc0a48f53e08be17648fa515c83c1f17`.
 
-- Connector SHA-256 `89b25d28e45c738913c0a41ac52291b0f7d04dafda3c018d186a1ae33fe1ec16`
-- Embedded Edge SHA-256 `3de1c4f66e598d2565629ac262e21353ef8ee48bbc7eb6b630b8f42244515e09`
-- Source commit `bfc1f41c96ac924b7fb02073ccdab9375dadf81b`
+Keep existing production Standard installations pinned. Preserve identities, keys, evidence and profiles. Only the supported exact-file write route pairs with Lite 0.6.0 for file-digest verification. Directory controls require an unpaired profile. A messaging response cannot prove delivery.
 
 [OpenClaw guide](https://mcphersonai.com/observa/openclaw) · [Compatibility matrix](https://mcphersonai.com/observa/compatibility)
 
@@ -110,7 +108,7 @@ Known limitations:
 
 ## Historical 0.8.1 installation and CLI collisions
 
-For a new installation, use the [verified 0.12.0 release](https://github.com/McphersonAI/mcpherson-governance-openclaw/releases/tag/v0.12.0). The following command records the original 0.8.1 setup for historical reference only.
+For a new installation, use the [verified 0.13.0 release](https://github.com/McphersonAI/mcpherson-governance-openclaw/releases/tag/v0.13.0). The following command records the original 0.8.1 setup for historical reference only.
 
 ```sh
 openclaw plugins install clawhub:@mcphersonai/mcpherson-governance-openclaw@0.8.1
