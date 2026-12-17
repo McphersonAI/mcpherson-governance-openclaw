@@ -1,0 +1,81 @@
+{
+  "name": "@mcphersonai/observa-edge-basic-openclaw",
+  "version": "1.7.0",
+  "archive": "mcphersonai-observa-edge-basic-openclaw-1.7.0.tgz",
+  "sha256": "5ca70ad7fcd87de3bd2e8da5a7093a2503ebaddd1e3c858b714fb50fdf97e9b5",
+  "embedded": "8d91734ee064af242f73c57f716d770fbc0a48f53e08be17648fa515c83c1f17",
+  "files": [
+    {
+      "path": "package/DISTRIBUTION.md",
+      "mode": "0o644",
+      "size": 2325,
+      "sha256": "0616592bfc512625e5d3639107abae0070070fc0388a2cd7d03d318c68c0a2f7"
+    },
+    {
+      "path": "package/EMBEDDED-SDK-TERMS.md",
+      "mode": "0o644",
+      "size": 1686,
+      "sha256": "47aacaa59bc9f5fe291564c3ccc67cc3fde0c61758f2767b53fe93b96f120dd0"
+    },
+    {
+      "path": "package/LICENSE",
+      "mode": "0o644",
+      "size": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "package/LICENSE-CLARIFICATION-v0.7.4.md",
+      "mode": "0o644",
+      "size": 2474,
+      "sha256": "1e1ea931ae090215c39b032a99f886868d8ef7279fdf74c45568fbe899c03cfd"
+    },
+    {
+      "path": "package/LICENSE-V7-v0.8.0.md",
+      "mode": "0o644",
+      "size": 1301,
+      "sha256": "1da51ef9bf789251d87559c0bf1a6bb41af64c86983828843324a9b549a6dd28"
+    },
+    {
+      "path": "package/NOTICE",
+      "mode": "0o644",
+      "size": 1728,
+      "sha256": "bcbe5a43c6dd83dd44c82040bc83140d2c7dc92903a496c82360e8dd821415ef"
+    },
+    {
+      "path": "package/NOTICE-OBSERVA-LOCAL-NODE.txt",
+      "mode": "0o644",
+      "size": 706,
+      "sha256": "1cc21447f466ae43495d5f2d593c0aebabe0a9e22d5d38c9a3fba00cc09c2b57"
+    },
+    {
+      "path": "package/README.md",
+      "mode": "0o644",
+      "size": 1564,
+      "sha256": "6f7b7756b69b14e4ebf55e1113fd34bc9748082af0b296040a5d16ac92ee9697"
+    },
+    {
+      "path": "package/index.mjs",
+      "mode": "0o644",
+      "size": 1040,
+      "sha256": "24093f4db58cafc820050656d127cae447cad513ff3eb16a8cd27ba8df0127c2"
+    },
+    {
+      "path": "package/installer.tgz",
+      "mode": "0o644",
+      "size": 1345962,
+      "sha256": "8d91734ee064af242f73c57f716d770fbc0a48f53e08be17648fa515c83c1f17"
+    },
+    {
+      "path": "package/openclaw.plugin.json",
+      "mode": "0o644",
+      "size": 244,
+      "sha256": "446f00c35ad6c71aa9f058dbe74460a4c8fd2b32c214ba2cdf0b61adde97cd30"
+    },
+    {
+      "path": "package/package.json",
+      "mode": "0o644",
+      "size": 583,
+      "sha256": "0a4a3cb04938461b00256c308385b4813f882d5fec620effb70d707aaf2a7532"
+    }
+  ]
+}
