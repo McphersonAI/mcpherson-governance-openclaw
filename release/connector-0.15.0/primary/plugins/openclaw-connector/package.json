@@ -1,5 +1,5 @@
 {
-  "description": "Observa native evidence adapter for OpenClaw 2026.10.9; enforcement disabled by default, optional isolated V7 synthetic binding.",
+  "description": "Observe supported tool activity on OpenClaw 2026.10.9 with a signed local journal. Includes the optional Edge Basic installer.",
   "engines": {
     "node": ">=24.22.1 <25 || >=26.12.1"
   },

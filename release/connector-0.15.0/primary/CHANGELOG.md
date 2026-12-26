@@ -1,6 +1,6 @@
 # 0.15.0
 
-Includes the optional offline Edge Basic 1.9.0 archive. The connector retains its observation behavior and settings. Exporting the archive does not replace an installed Edge program.
+Both downloads contain the same optional Edge program. Choose the standalone installer to try Edge after setup reopens, or the Connector for opt-in observation. Keep an existing Guard, paired or paid profile on its supported version.
 
 # 0.13.0
 

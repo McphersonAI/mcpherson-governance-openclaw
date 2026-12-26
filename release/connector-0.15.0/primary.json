@@ -3,15 +3,15 @@
   "name": "@mcphersonai/mcpherson-governance-openclaw",
   "version": "0.15.0",
   "archive": "mcphersonai-mcpherson-governance-openclaw-0.15.0.tgz",
-  "sha256": "73d08f3f0c44b95dbc24db75b16ba82441edba354fd512d82f4222428c437f44",
-  "embeddedEdgeSha256": "a4daae67c70b0a055fa38e2c5aeafe679665a504ac492b099df38e89809e56fc",
+  "sha256": "5f803afe9bd34f671281c0b62bf4fca443eff03265c7ea0be9c63d3bf0251484",
+  "embeddedEdgeSha256": "933773de040535f45a4e4a84103dcdd116b6b7710bb1cabfdad256cf1b49a37a",
   "files": 112,
   "inventory": [
     {
       "name": "package/CHANGELOG.md",
       "mode": "0o644",
-      "size": 1619,
-      "sha256": "c259165a161e1e88e2468b13a7f996a3236c27ea6c74883c94a363bfbcc561f8"
+      "size": 1670,
+      "sha256": "a5557f23b4f14411b9fa03e1badec807b270fe554c61e2131c56f04ff843b3ae"
     },
     {
       "name": "package/DISTRIBUTION.md",
@@ -58,8 +58,8 @@
     {
       "name": "package/README.md",
       "mode": "0o644",
-      "size": 2973,
-      "sha256": "85b7c2cf19e8ffd58edff657c4c8fab94cf1336c6cfad2ae5b33de88877f9a2d"
+      "size": 9229,
+      "sha256": "ea1421832812a98fe608c1e1875cc2e5c5d91cc51523f10cd00532f737590805"
     },
     {
       "name": "package/cli/access-origin.mjs",
@@ -100,8 +100,8 @@
     {
       "name": "package/edge/installer.tgz",
       "mode": "0o644",
-      "size": 1373489,
-      "sha256": "a4daae67c70b0a055fa38e2c5aeafe679665a504ac492b099df38e89809e56fc"
+      "size": 1380775,
+      "sha256": "933773de040535f45a4e4a84103dcdd116b6b7710bb1cabfdad256cf1b49a37a"
     },
     {
       "name": "package/observa-pair-legacy.mjs",
@@ -124,14 +124,14 @@
     {
       "name": "package/openclaw.plugin.json",
       "mode": "0o644",
-      "size": 4259,
-      "sha256": "50177157a44dd135b9e8a4117dac1c7a0f60bce88eeca9152629e85189063667"
+      "size": 4257,
+      "sha256": "a3a0c4213cdd85871244284f78e07b8b0f7a3bee9920b756b9dc3a19a8115125"
     },
     {
       "name": "package/package.json",
       "mode": "0o644",
-      "size": 1768,
-      "sha256": "174126a6344a67bb63fa3aea6647f23cc168ff536779252a53fd6bf97acc6bac"
+      "size": 1821,
+      "sha256": "888cb6137ad79c3653c8901603fb15e04079f051e10f53a0da1ad07f47989775"
     },
     {
       "name": "package/pairing/openclaw-profile-pairing.mjs",
@@ -262,8 +262,8 @@
     {
       "name": "package/plugins/openclaw-connector/openclaw.plugin.json",
       "mode": "0o644",
-      "size": 4259,
-      "sha256": "50177157a44dd135b9e8a4117dac1c7a0f60bce88eeca9152629e85189063667"
+      "size": 4257,
+      "sha256": "a3a0c4213cdd85871244284f78e07b8b0f7a3bee9920b756b9dc3a19a8115125"
     },
     {
       "name": "package/plugins/openclaw-connector/operator.mjs",
@@ -274,8 +274,8 @@
     {
       "name": "package/plugins/openclaw-connector/package.json",
       "mode": "0o644",
-      "size": 710,
-      "sha256": "37ffc1d44b371f9df4c3cdaacbdc7d2f5e49def2582f22d2ae7b11b32f146c06"
+      "size": 708,
+      "sha256": "f664cb71860ef6a0c5dc964e87c70bad109385fcefbb70502410d4135f2a99f2"
     },
     {
       "name": "package/plugins/openclaw-connector/pipeline.mjs",

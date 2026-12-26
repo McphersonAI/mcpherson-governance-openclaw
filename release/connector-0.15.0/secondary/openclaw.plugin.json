@@ -1,0 +1,10 @@
+{
+  "configSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "description": "Export the free Observa Edge installer for OpenClaw 2026.11.6. Preview write permissions locally and choose when to enforce them.",
+  "id": "observa-edge-basic-openclaw",
+  "name": "Observa Edge Basic installer"
+}

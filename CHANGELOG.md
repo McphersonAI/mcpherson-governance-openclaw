@@ -1,5 +1,9 @@
 # Changelog
 
+## Governance Connector 0.15.0 and Edge Basic installer 1.9.0
+
+Both downloads contain the same optional Edge program. Choose the standalone installer to try Edge after setup reopens, or the Connector for opt-in observation. Keep an existing Guard, paired or paid profile on its supported version. Installation, permissions, manual updates, supported starting versions and recovery are in the [release guide](release/connector-0.15.0/README.md).
+
 ## Verify the bundled installer
 
 The connector and Edge have separate versions. Check the exact installer digest in the release notes before use. A newer standalone Edge does not replace the copy in an existing connector. Check compatibility at installation, pairing, package updates and trust changes. Offline installations cannot discover new revocations on their own. Stop affected operations when a restriction becomes known. Verify each existing Lite membership in both directions. Stop on any mismatch and retain the installed programs and evidence. Keep production Standard installations pinned.

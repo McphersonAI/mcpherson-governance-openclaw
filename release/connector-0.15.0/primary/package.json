@@ -5,7 +5,7 @@
     "observa-openclaw-ctl": "./plugins/openclaw-connector/connector-ctl.mjs",
     "observa-pair": "./observa-pair.mjs"
   },
-  "description": "McPherson Governance Connector with the offline Observa Edge installer for free Basic and optional Edge Standard.",
+  "description": "Observe supported tool activity on OpenClaw 2026.10.9 with a signed local journal. Includes the optional Edge Basic installer.",
   "engines": {
     "node": ">=24.22.1 <25 || >=26.12.1"
   },
@@ -30,11 +30,13 @@
   ],
   "keywords": [
     "openclaw",
+    "observa",
+    "ai-agents",
+    "local-first",
     "governance",
-    "guardrails",
-    "enforcement",
-    "security",
-    "local-first"
+    "observability",
+    "signed-evidence",
+    "audit-log"
   ],
   "license": "SEE LICENSE IN DISTRIBUTION.md",
   "name": "@mcphersonai/mcpherson-governance-openclaw",

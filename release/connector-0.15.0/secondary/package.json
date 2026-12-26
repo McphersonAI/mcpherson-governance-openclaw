@@ -1,15 +1,17 @@
 {
-  "description": "Export the verified Observa Edge Basic 1.9.0 installer for OpenClaw.",
+  "description": "Export the free Observa Edge installer for OpenClaw 2026.11.6. Preview write permissions locally and choose when to enforce them.",
   "engines": {
     "node": "24.22.1"
   },
   "keywords": [
     "openclaw",
+    "observa",
+    "ai-agents",
+    "local-first",
     "governance",
+    "file-permissions",
     "guardrails",
-    "enforcement",
-    "security",
-    "local-first"
+    "edge-basic"
   ],
   "license": "SEE LICENSE IN DISTRIBUTION.md",
   "name": "@mcphersonai/observa-edge-basic-openclaw",
