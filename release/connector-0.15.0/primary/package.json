@@ -5,7 +5,7 @@
     "observa-openclaw-ctl": "./plugins/openclaw-connector/connector-ctl.mjs",
     "observa-pair": "./observa-pair.mjs"
   },
-  "description": "Observe supported tool activity on OpenClaw 2026.10.9 with a signed local journal. Includes the optional Edge Basic installer.",
+  "description": "Observe supported tool activity on OpenClaw 2026.10.9 in a signed local journal. Check availability before using the optional Edge installer.",
   "engines": {
     "node": ">=24.22.1 <25 || >=26.12.1"
   },

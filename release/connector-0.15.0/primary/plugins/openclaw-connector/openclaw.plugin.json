@@ -169,7 +169,7 @@
       "observa_bound_write"
     ]
   },
-  "description": "Observe supported tool activity on OpenClaw 2026.10.9 with a signed local journal. Includes the optional Edge Basic installer.",
+  "description": "Observe supported tool activity on OpenClaw 2026.10.9 in a signed local journal. Check availability before using the optional Edge installer.",
   "id": "mcpherson-governance-connector",
   "name": "McPherson Governance Connector",
   "version": "0.15.0"

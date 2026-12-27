@@ -3,8 +3,8 @@
   "name": "@mcphersonai/observa-edge-basic-openclaw",
   "version": "1.9.0",
   "archive": "mcphersonai-observa-edge-basic-openclaw-1.9.0.tgz",
-  "sha256": "ce04ed3d624a1d35de5e5544f69480c6f9c2f5a3eff24474fd70d84c0ad7b696",
-  "embeddedEdgeSha256": "933773de040535f45a4e4a84103dcdd116b6b7710bb1cabfdad256cf1b49a37a",
+  "sha256": "fbf37efa4cc370a2a0ff6d6af1bb638c18c206175296e31a02f1b727464aea76",
+  "embeddedEdgeSha256": "f835d237a37a925b7f6fd257a757fa259f2f0b920687534acefdb6f631583648",
   "files": 12,
   "inventory": [
     {
@@ -52,32 +52,32 @@
     {
       "name": "package/README.md",
       "mode": "0o644",
-      "size": 10992,
-      "sha256": "c44e3adf5a1e8fb70d4682b952d539b38e742d4ed14202b2d985c7b93a0fa468"
+      "size": 12983,
+      "sha256": "38984a1395cccd085a139c83415a54aa057c01c7354299218693703c6d5d60bd"
     },
     {
       "name": "package/index.mjs",
       "mode": "0o644",
       "size": 1040,
-      "sha256": "af906182f56949229a00afd77dfbd45c9fa990f1db0c6e151e1e052eccfc3fea"
+      "sha256": "180fb25114ab1cafeb58ec1c44e399686ea7026d2f60a2b5f134e15c6786f10c"
     },
     {
       "name": "package/installer.tgz",
       "mode": "0o644",
-      "size": 1380775,
-      "sha256": "933773de040535f45a4e4a84103dcdd116b6b7710bb1cabfdad256cf1b49a37a"
+      "size": 1391683,
+      "sha256": "f835d237a37a925b7f6fd257a757fa259f2f0b920687534acefdb6f631583648"
     },
     {
       "name": "package/openclaw.plugin.json",
       "mode": "0o644",
-      "size": 337,
-      "sha256": "316d29ceefc07bff4142d2a72b6d880c81c042e98b3a3f0cd285b7ad272f3f7a"
+      "size": 358,
+      "sha256": "5b91872c3ffebd9fe2ef142d81ee848bceb5862d37c2961ae53df64d5f520271"
     },
     {
       "name": "package/package.json",
       "mode": "0o644",
-      "size": 683,
-      "sha256": "931907643634afa9ed6f331d7a9fbb3f0b72856618fbfe5809a9ea65e4acd5fb"
+      "size": 704,
+      "sha256": "da23448d4061934dd80708335cfbcfbcad9b19c5f3e3bde511b0646afd505e03"
     }
   ]
 }

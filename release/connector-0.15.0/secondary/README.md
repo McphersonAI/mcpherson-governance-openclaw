@@ -1,20 +1,22 @@
-**Want to set limits before your agent writes a file? Start here.** [New setup is paused](https://mcphersonai.com/observa/customer-tests#openclaw-notice). This plugin gives you the free Observa Edge installer. No Connector required.
+**Protect a file before your agent writes to it.** Start here for free local controls. **Setup and new purchases are paused** until [OpenClaw clearance](https://mcphersonai.com/observa/customer-tests#openclaw-notice). Keep working installations in place. Do not pair Edge 1.9.0 with Lite 0.6.3.
 
-## Try a decision before you enforce it
+## Give OpenClaw a safe place to work
 
-Observa is McPherson AI’s local control and verification toolkit. This plugin exports Edge Basic 1.9.0 for OpenClaw. You decide when to install it. Exporting a file leaves your current Edge program and permissions alone.
+Imagine asking an agent to update a proposal. You want it to replace a draft and leave the signed copy alone.
 
-Imagine an agent that edits client reports. You give it a drafts folder and protect the approved report. In **Shadow**, preview the rule without changing either file. In **Guard**, a supported write can replace an eligible draft. A write to the protected report or outside the folder is refused. Inspect the signed local record to see the decision.
+With McPherson AI’s Observa Edge, **Shadow** previews both decisions without writing a file. Turn on **Guard** to allow eligible draft changes and refuse writes to the protected copy or outside the approved folder. Inspect signed records on your Mac.
 
 **Control what your AI agents can do. Verify what they actually did.**
 
-[![Watch the Observa overview](https://raw.githubusercontent.com/McphersonAI/Mcphersonai-Site/5a19b0667ca342f450339f513e29cffe01e1d02d/assets/video/flagship.png)](https://mcphersonai.com/observa#demo)
+This plugin exports the free Edge Basic 1.9.0 program. You install it when you choose. It does not replace Edge automatically. You can use Edge without Lite or the [Governance Connector](https://clawhub.ai/mcphersonai/plugins/mcpherson-governance-connector).
 
-[Watch the 2-minute overview](https://mcphersonai.com/observa#demo) · The example uses n8n. [Need observation on OpenClaw 2026.10.9? Choose the Connector.](https://clawhub.ai/mcphersonai/plugins/mcpherson-governance-connector)
+[![See how Observa handles an agent’s request](https://raw.githubusercontent.com/McphersonAI/Mcphersonai-Site/5a19b0667ca342f450339f513e29cffe01e1d02d/assets/video/flagship.png)](https://mcphersonai.com/observa#completed)
+
+[Watch the 2-minute overview or read the transcript](https://mcphersonai.com/observa#completed). The example uses n8n.
 
 ## Get the installer
 
-**New setup and pairing are paused.** Check [OpenClaw availability](https://mcphersonai.com/observa/openclaw) for clearance of your exact version. Keep working installations pinned. The steps below are for a fresh installation after clearance.
+Continue only if [your version is cleared](https://mcphersonai.com/observa/openclaw) for setup.
 
 Use Apple silicon macOS, OpenClaw **2026.11.6**, Node **24.22.1**, npm and Python 3. Use a private account on the computer, with a new workspace and no real customer files. **Already using Edge or the installer?** Skip these install commands. Check your version in the update section below. Keep a supported installation in place.
 
@@ -40,7 +42,7 @@ shasum -a 256 mcpherson-ai-observa-edge-basic-openclaw-1.9.0.tgz
 Expected Edge SHA-256
 
 ```text
-933773de040535f45a4e4a84103dcdd116b6b7710bb1cabfdad256cf1b49a37a
+f835d237a37a925b7f6fd257a757fa259f2f0b920687534acefdb6f631583648
 ```
 
 Stop on any difference. For a new installation, run the following in the same folder.
@@ -93,27 +95,44 @@ observa-edge shadow --profile demo
 
 Look for **dispatch closed** after the last command. Type `quit` in the first window. Keep the sample separate from your own workspace. For your own setup, follow the [OpenClaw guide](https://mcphersonai.com/observa/openclaw) when your version is cleared.
 
-## Plans for an eligible Edge installation
+## Choose how much to customize
 
-**At release preparation, OpenClaw is excluded from Design Pass. New setup and purchases are paused.** Check your version before you start. Existing Standard customers should stay on their supported version. These are Observa’s prices in USD per eligible installation. Check the [current plans](https://mcphersonai.com/observa#plans) and your [Dashboard](https://app.mcphersonai.com/account/signin) for availability.
+**New OpenClaw purchases are closed until the [OpenClaw notice](https://mcphersonai.com/observa/customer-tests#openclaw-notice) and your Dashboard confirm eligibility.** Basic runs locally without an Observa account.
 
-- **Basic · Free** — Start with a local preset. Preview your choices and activate Guard yourself.
-- **Design Pass · $9.99 once** — Test before committing. Approve one custom configuration for the original installation. Keep using that approved design indefinitely.
-- **Standard · $14.99 monthly** — Use the same eligible controls and keep revising them while subscribed. A separate Pass stays yours if Standard ends.
-- **Broker · $19.99 monthly · Coming Soon** — Planned credential isolation, individual agent management, controlled execution and one included customization.
-- **Pro · $29.99 monthly · Coming Soon** — Planned Standard and Broker capabilities with advanced permissions and conditional human approval.
+All prices are in USD per eligible Edge installation. Local governance has no per-action fee. [Compare plans](https://mcphersonai.com/observa#plans).
 
-Broker and Pro are planned products. Neither is available for purchase or qualified for OpenClaw.
+- **Basic · Free** — Start with preset permissions. Preview decisions locally and decide when to enforce them.
+- **Design Pass · $9.99 once** — Test changes, then approve one configuration for this installation. Keep using that design indefinitely. No Standard subscription is required.
+- **Standard · $14.99/month** — Keep editing the same supported permissions while subscribed. If you also own a Pass, you keep the original design when Standard ends.
+- **Broker · $19.99/month · Coming soon** — Planned credential isolation, authorization for individual agents, controlled execution and one included customization.
+- **Pro · $29.99/month · Coming soon** — Planned Standard and Broker features plus granular conditions and human approvals.
 
-### What could I customize?
+Broker and Pro are unavailable for purchase. OpenClaw support for them has yet to be qualified.
 
-For an eligible OpenClaw setup, the Workflow Permissions Manager can keep the existing rule for ordinary writes or block them. The choice covers the configured write tool across its approved folders. It cannot open a protected path, select two files or change other tools. Guard still needs your separate approval on this computer.
+### What can I change on OpenClaw?
 
-[<img src="https://raw.githubusercontent.com/McphersonAI/Mcphersonai-Site/5a19b0667ca342f450339f513e29cffe01e1d02d/assets/video/permissions.jpg" width="150" alt="Open the Workflow Permissions Manager demo">](https://mcphersonai.com/observa/edge#permissions-demo)
+Only the primary write tool is in scope. Keep the existing rule for ordinary writes or block them across the configured folders. Protected files stay protected. Other tools and a two-file configuration are outside this offer.
 
-[Watch the 23-second Workflow Permissions Manager demonstration](https://mcphersonai.com/observa/edge#permissions-demo) · The demonstration shows an example Standard setup. Available choices depend on the runtime. Paid setup requires a signed-in account. A Design Pass does not require Standard.
+[<img src="https://raw.githubusercontent.com/McphersonAI/Mcphersonai-Site/5a19b0667ca342f450339f513e29cffe01e1d02d/assets/video/permissions.jpg" width="150" alt="Workflow Permissions Manager preview">](https://mcphersonai.com/observa#permissions-demo)
 
-## What stays under your control
+[Watch the 23-second permissions demo](https://mcphersonai.com/observa#permissions-demo). It illustrates the Standard editor. Your available controls depend on your installation.
+
+### Connect your existing Guard
+
+**First check [OpenClaw availability](https://mcphersonai.com/observa/customer-tests#openclaw-notice).** Keep using your current settings if setup or sales are paused. Existing Standard customers should use their original installation and account.
+
+After clearance, use your own eligible Guard profile. Replace `MY_PROFILE` with its saved name. Keep the sample out of your account.
+
+1. Run `observa-edge upgrade --check --profile MY_PROFILE` for a local check. This cannot confirm purchase eligibility. Stop if the check fails.
+2. To connect, run `observa-edge upgrade --connect --profile MY_PROFILE`. This sends your installation identity, local profile path, agent name, public keys, configuration fingerprint and signed scope to McPherson AI. The command does not buy a plan or install software.
+3. Keep the terminal open. Sign in as the owner only in the browser window opened by the command. Compare the last eight characters of the request in the browser and terminal. If either code is missing or they differ, stop.
+4. Check the workspace, installation and primary write permission. Choose Design Pass or Standard. Review the price before checkout. Use the Workflow Permissions Manager to test the rule before approving it. A Pass gives you one approved save. Standard lets you revise it.
+
+If you lose the connection, check the order in your [Dashboard](https://app.mcphersonai.com/account/signin). If payment is pending or you’re unsure, stop and contact support. Never pay again to recover a design. For a confirmed order, let the earlier connection expire (up to five minutes), then reconnect the same profile and reopen the original order.
+
+Check the installation status before relying on a new rule. When Standard ends, review and select your saved Pass to use it again. Restoring an order alone keeps your active rule unchanged.
+
+## Privacy and limits
 
 - **Local use** — Basic needs no account. There is no per-action governance fee for covered local operations. Private keys, configuration and signed receipts belong on your computer. Paid enrollment and delivery require an authenticated connection.
 - **Coverage** — Only the listed tools in the enrolled main-agent profile are covered. The write example replaces an existing eligible file of up to 4,096 bytes. Direct operating system access, other agents and alternate tools remain outside that scope. Messaging examples use local simulators. Keep real credentials out of the sample.
@@ -123,9 +142,11 @@ For an eligible OpenClaw setup, the Workflow Permissions Manager can keep the ex
 
 **Keep paid, paired, Guard-active and unrecognized installations on their working version.** A package manager can replace the program before the local checks run. Avoid unqualified updates through `latest`.
 
+**Running 1.7.0 or 1.7.1?** A standalone test can report `TEST_PREFLIGHT_FAILED`. Keep Guard off. Do not reinstall, reset the profile or delete receipts to clear that message. Check the [maintenance notice](https://mcphersonai.com/observa/customer-tests#openclaw-notice).
+
 Only a stopped, standalone Basic installation in Shadow on 1.7.0, 1.7.1 or 1.8.0 is a candidate for manual program replacement. Verify the package version in your package manager. The 1.7.0 launcher can display `1.6.0`. Stop if you cannot confirm the installation identity. Check [supported versions](https://mcphersonai.com/observa/compatibility) first. If cleared, save a private copy of the complete profile, settings, keys, signed receipts, workspace and original verified program. Stop if any operation is unresolved.
 
-Use the original installation prefix and the exact approved package. Keep the original profile in place. Do not run setup again, `migrate-profile` or `rollback-profile`. Compare the installation identity and signed records, then run the standalone test in Shadow before resuming. If needed, restore only the verified previous program at its original location. Keep the latest customer state intact.
+Replacing the program alone does not make a historical profile eligible for a new purchase. Use the original installation prefix and the exact approved package. Keep the original profile in place. Do not run setup again, `migrate-profile` or `rollback-profile`. Compare the installation identity and signed records, then run the standalone test in Shadow before resuming. If needed, restore only the verified previous program at its original location. Keep the latest customer state intact.
 
 If a test reports **HOLD** or **UNKNOWN**, stop. Do not retry the action, erase a profile, move credentials or purchase again. Keep the last verified compatible program and the original state. A return to 1.7.x can bring back the preview problem. [Get recovery help](https://mcphersonai.com/observa/troubleshooting#edge-basic-troubleshooting).
 
@@ -147,8 +168,9 @@ openclaw plugins inspect observa-edge-basic-openclaw --json
 
 If the plugin fails before new activity, stop the host and restore the verified complete snapshot at the original location. If anything changed after the snapshot, preserve both states and get help before restoring.
 
-## Learn more
+## Help and technical documentation
 
-[McPherson AI](https://mcphersonai.com/) · [Observa](https://mcphersonai.com/observa) · [Getting started](https://mcphersonai.com/getting-started) · [Technical documentation](https://mcphersonai.com/docs)
-
-[Support](https://mcphersonai.com/observa/support#edge-basic-support) · [Product releases](https://mcphersonai.com/releases) · [Archives and checksums](https://github.com/McphersonAI/mcpherson-governance-openclaw/releases) · [Licensing](https://mcphersonai.com/observa/licensing)
+- [Getting started](https://mcphersonai.com/getting-started) · [OpenClaw guide](https://mcphersonai.com/observa/openclaw) · [Support](https://mcphersonai.com/observa/support)
+- [Technical documentation](https://mcphersonai.com/docs) · [Compatibility](https://mcphersonai.com/observa/compatibility) · [Licensing](https://mcphersonai.com/observa/licensing)
+- [Verified downloads and checksums](https://github.com/McphersonAI/mcpherson-governance-openclaw/releases) · [Release history](https://mcphersonai.com/releases)
+- [Explore Observa](https://mcphersonai.com/observa) · [McPherson AI](https://mcphersonai.com/)

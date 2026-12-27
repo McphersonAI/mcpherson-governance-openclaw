@@ -12,7 +12,7 @@ export default {
         .action(filename => {
           const data = readFileSync(new URL('./installer.tgz', import.meta.url));
           const sha256 = createHash('sha256').update(data).digest('hex');
-          if (sha256 !== '933773de040535f45a4e4a84103dcdd116b6b7710bb1cabfdad256cf1b49a37a') throw Error('Reinstall the verified locator: installer integrity failure');
+          if (sha256 !== 'f835d237a37a925b7f6fd257a757fa259f2f0b920687534acefdb6f631583648') throw Error('Reinstall the verified locator: installer integrity failure');
           const path = resolve(filename);
           writeFileSync(path, data, { flag: 'wx', flush: true, mode: 0o600 });
           console.log(JSON.stringify({ path, sha256 }));

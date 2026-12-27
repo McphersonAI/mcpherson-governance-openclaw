@@ -1,5 +1,5 @@
 {
-  "description": "Export the free Observa Edge installer for OpenClaw 2026.11.6. Preview write permissions locally and choose when to enforce them.",
+  "description": "Check setup availability first. Export the free Observa Edge installer for OpenClaw 2026.11.6. Preview supported actions before enforcing permissions.",
   "engines": {
     "node": "24.22.1"
   },
