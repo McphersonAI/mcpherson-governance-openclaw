@@ -1,240 +1,87 @@
-# McPherson Governance Connector for OpenClaw
+# Observa for OpenClaw
 
-## Verify the bundled installer
+**Control what your AI agents can do. Verify what they actually did.**
 
-The connector and Edge have separate versions. Check the exact installer digest in the release notes before use. A newer standalone Edge does not replace the copy in an existing connector. Check compatibility at installation, pairing, package updates and trust changes. Offline installations cannot discover new revocations on their own. Stop affected operations when a restriction becomes known. Verify each existing Lite membership in both directions. Stop on any mismatch and retain the installed programs and evidence. Keep production Standard installations pinned.
+McPherson AI builds Observa for people who want to check an agent’s actions and set limits on what it can do. Choose the route that fits your OpenClaw installation.
 
-## Governance Connector 0.13.0 and Edge Basic installer 1.7.0
+**Setup and new purchases are paused** until [OpenClaw clearance](https://mcphersonai.com/observa/customer-tests#openclaw-notice). Keep working installations in place. Do not pair Edge 1.9.0 with Lite 0.6.3. Keep existing paid, paired and Guard-active installations on their supported versions.
 
-Both [ClawHub connector](https://clawhub.ai/mcphersonai/plugins/mcpherson-governance-openclaw) and [secondary installer](https://clawhub.ai/mcphersonai/plugins/observa-edge-basic-openclaw) deliver the same OpenClaw Edge Basic 1.7.0 archive as npm. Choose one route. Use the [release assets](https://github.com/McphersonAI/mcpherson-governance-openclaw/releases/tag/v0.13.0) and matching SHA-256 files. The repository root preserves the historical CLI.
+For example, protect a signed agreement while letting an agent replace a draft. Preview both decisions in Shadow. Enable Guard only after reviewing the folders and tools.
 
-Use a fresh OpenClaw 2026.10.9 profile for the observation connector. Copy `edge/installer.tgz` from the installed connector into the separate Edge environment. Alternatively, use a fresh OpenClaw 2026.11.6 profile for the secondary plugin and run `openclaw observa-edge-installer ./mcpherson-ai-observa-edge-basic-openclaw-1.7.0.tgz` to export to a new file. Review capabilities before installing plugins. Both releases include instructions in README.md.
+[![See how Observa handles an agent’s request](https://raw.githubusercontent.com/McphersonAI/Mcphersonai-Site/5a19b0667ca342f450339f513e29cffe01e1d02d/assets/video/flagship.png)](https://mcphersonai.com/observa#completed)
 
-Use Node 24.22.1 and OpenClaw 2026.11.6 for Edge. Verify Edge with `npm ls --global --depth=0` using the installation prefix. The 1.7.0 launcher still prints 1.6.0 with `--version`. The embedded Edge archive SHA-256 is `8d91734ee064af242f73c57f716d770fbc0a48f53e08be17648fa515c83c1f17`.
+[Watch the 2-minute overview or read the transcript](https://mcphersonai.com/observa#completed). The example uses n8n.
 
-Keep existing production Standard installations pinned. Preserve identities, keys, evidence and profiles. Only the supported exact-file write route pairs with Lite 0.6.0 for file-digest verification. Directory controls require an unpaired profile. A messaging response cannot prove delivery.
+- **I want to prevent a write.** The [Edge Basic installer](release/connector-0.15.0/secondary/README.md) exports Edge Basic 1.9.0 for OpenClaw 2026.11.6. Start with the free local Shadow preview. Decide whether to turn on Guard after reviewing the entire plan.
+- **I want to see a record of supported tool attempts and outcomes.** The [Governance Connector](release/connector-0.15.0/primary/README.md) provides opt-in observation on OpenClaw 2026.10.9. It also includes the same optional Edge archive for a separate installation on the supported Edge host.
 
-[OpenClaw guide](https://mcphersonai.com/observa/openclaw) · [Compatibility matrix](https://mcphersonai.com/observa/compatibility)
+You do not need both. Neither plugin replaces an installed Edge program automatically. Use the [release guide](release/connector-0.15.0/README.md) for checksums, supported updates and recovery. Download only the verified packages from [Releases](https://github.com/McphersonAI/mcpherson-governance-openclaw/releases). The repository contains historical components for reference, including the 0.8.1 CLI. Use the [v0.13.0 instructions](https://github.com/McphersonAI/mcpherson-governance-openclaw/tree/v0.13.0) only for those earlier versions.
 
-## Setting up a new installation
+## First successful check
 
-Use the numbered release above. Keep the observation host separate from the Edge installation. Start in Shadow. For new, unpaired directory profiles, replace `tour` with the new profile name in both commands. Use `observa-edge subscription targets --profile tour --directory-scopes` on the selected Edge profile to review the locally authorized folders, actions and permanent exceptions before subscribing. Confirm all four actions locally and run `observa-edge upgrade --profile tour` for that same profile. The Workflow Permissions Manager can narrow these permissions. It cannot extend the local enrollment. WhatsApp uses a separate local profile for up to eight individual recipients. Review the effective policy and approve it for that installation. Wait for the local signature check and acknowledgment before deciding whether to enable Guard.
+Follow the guide for **one** download. The standalone installer exports a program you install yourself. Run its sample in a private workspace and look for **PASS** and **SHADOW**. The Connector has a separate opt-in journal. Check its local status before enabling observation. A local receipt alone cannot establish an independent downstream result.
 
-Standard costs $9.99 per month per product per installation. Lite Basic is free. Lite Standard is optional and billed separately. Keep existing subscriptions and profiles in place. Check the [previous release](https://github.com/McphersonAI/mcpherson-governance-openclaw/tree/v0.11.0) for its original setup and migration limits.
+## Choose how much to customize
 
-## Historical CLI 0.8.1
+**New OpenClaw purchases are closed until the [OpenClaw notice](https://mcphersonai.com/observa/customer-tests#openclaw-notice) and your Dashboard confirm eligibility.** Basic runs locally without an Observa account.
 
-The repository root retains the older CLI. For current installation, use the versioned guide above.
+All prices are in USD per eligible Edge installation. Local governance has no per-action fee. [Compare plans](https://mcphersonai.com/observa#plans).
 
-Observa connects supported OpenClaw runtime events to local evidence and Hosted
-Observa. Version 0.8.1 (a security patch of 0.8.0) is qualified for **OpenClaw 2026.10.9** within the runtime,
-evidence and enforcement limits below; see `CANDIDATE-PROVENANCE.json`.
+- **Basic · Free** — Start with preset permissions. Preview decisions locally and decide when to enforce them.
+- **Design Pass · $9.99 once** — Test changes, then approve one configuration for this installation. Keep using that design indefinitely. No Standard subscription is required.
+- **Standard · $14.99/month** — Keep editing the same supported permissions while subscribed. If you also own a Pass, you keep the original design when Standard ends.
+- **Broker · $19.99/month · Coming soon** — Planned credential isolation, authorization for individual agents, controlled execution and one included customization.
+- **Pro · $29.99/month · Coming soon** — Planned Standard and Broker features plus granular conditions and human approvals.
 
-### Historical CLI setup
+Broker and Pro are unavailable for purchase. OpenClaw support for them has yet to be qualified.
 
-After installing the connector and starting your OpenClaw gateway:
+### What can I change on OpenClaw?
 
-```sh
-observa access
-observa access status
-observa pair
-observa doctor
-```
+Only the primary write tool is in scope. Keep the existing rule for ordinary writes or block them across the configured folders. Protected files stay protected. Other tools and a two-file configuration are outside this offer.
 
-`access` guides you through your name, email, workspace/organization, intended
-use, confirmation and email verification. It saves a private request receipt so
-`access status` can check the same request. Approval, account sign-in and pairing
-are separate steps: an access request alone does not pair an installation.
-`pair` accepts your pairing code through hidden terminal input; do not put codes
-or credentials in command arguments.
+[<img src="https://raw.githubusercontent.com/McphersonAI/Mcphersonai-Site/5a19b0667ca342f450339f513e29cffe01e1d02d/assets/video/permissions.jpg" width="150" alt="Workflow Permissions Manager preview">](https://mcphersonai.com/observa#permissions-demo)
 
-You do not normally supply a Hosted server address. The CLI resolves a saved
-request's origin, a private trusted access binding, the selected profile's Hosted
-configuration, or the verified public onboarding origin recorded in
-`cli/trusted-hosted.json`. Explicit `--api-url` remains available for advanced
-operators. Saved requests cannot silently change origin. Redirects are refused.
-The currently verified beta origin requires connectivity to the Hosted service;
-this release does not claim an internet-public ingress independent of that service.
+[Watch the 23-second permissions demo](https://mcphersonai.com/observa#permissions-demo). It illustrates the Standard editor. Your available controls depend on your installation.
 
-```sh
-observa status       # actual local configuration and retained evidence
-observa doctor       # local diagnostics and paired Hosted health
-observa stop         # safely stop observation and delivery
-observa enable       # resume observation; restart gateway if instructed
-observa --help
-```
+### Connect your existing Guard
 
-`status` is offline. Configured/enabled does not prove that a gateway is running.
-`doctor` checks the supported runtime evidence, local proof integrity, delivery
-backlog and authenticated Hosted binding; it reports incomplete setup rather
-than inventing a healthy installation. `stop` preserves configuration,
-credentials, evidence and pending delivery. Other OpenClaw tools continue to
-operate. If the isolated synthetic bound tool was explicitly configured, it
-refuses new effects while observation controls are stopped.
+**First check [OpenClaw availability](https://mcphersonai.com/observa/customer-tests#openclaw-notice).** Keep using your current settings if setup or sales are paused. Existing Standard customers should use their original installation and account.
 
-## Security changes in 0.8.1
+After clearance, use your own eligible Guard profile. Replace `MY_PROFILE` with its saved name. Keep the sample out of your account.
 
-0.8.1 remediates the two findings of the ClawHub scan of 0.8.0:
+1. Run `observa-edge upgrade --check --profile MY_PROFILE` for a local check. This cannot confirm purchase eligibility. Stop if the check fails.
+2. To connect, run `observa-edge upgrade --connect --profile MY_PROFILE`. This sends your installation identity, local profile path, agent name, public keys, configuration fingerprint and signed scope to McPherson AI. The command does not buy a plan or install software.
+3. Keep the terminal open. Sign in as the owner only in the browser window opened by the command. Compare the last eight characters of the request in the browser and terminal. If either code is missing or they differ, stop.
+4. Check the workspace, installation and primary write permission. Choose Design Pass or Standard. Review the price before checkout. Use the Workflow Permissions Manager to test the rule before approving it. A Pass gives you one approved save. Standard lets you revise it.
 
-- **Command secrets.** Hosted SHADOW evaluation no longer receives command text.
-  Leading `NAME=value` assignments are skipped only when literal-safe and are
-  never sent. Executable names travel only as a reviewed canonical name (for
-  example `ls`, `curl`, `touch`) or as the class `observa:unlisted-executable`.
-  The argument digest is an HMAC under a per-installation key that stays on
-  this machine (`shadow-argument-digest.key`, mode 0600).
-- **Stop.** After `observa stop` (or `enabled: false`, or an unreadable or invalid
-  stop/disable control file), no new activity is recorded locally and nothing is
-  sent to Hosted, including for calls already in progress. Kill switch and system
-  lock keep their documented behaviour (no Hosted contact, local records
-  retained); an unreadable kill-switch or lock file is treated as active and
-  behaves the same way.
+If you lose the connection, check the order in your [Dashboard](https://app.mcphersonai.com/account/signin). If payment is pending or you’re unsure, stop and contact support. Never pay again to recover a design. For a confirmed order, let the earlier connection expire (up to five minutes), then reconnect the same profile and reopen the original order.
 
-Known limitations:
+Check the installation status before relying on a new rule. When Standard ends, review and select your saved Pass to use it again. Restoring an order alone keeps your active rule unchanged.
 
-- Shadow evaluation classifies only the first command word: `touch x; rm y` is
-  evaluated as `touch`, and wrappers such as `env` or `sh` are evaluated as the wrapper.
-- Commands whose leading `NAME=value` assignments or command word Observa cannot
-  safely parse (quoting, expansion, redirection, Unicode or control characters, a
-  carriage return in the command word) are recorded locally as `NOT_EVALUATED`.
-  Arguments after the command word are never parsed or sent. `observa status` reports them as a coverage
-  limitation; they are not covered, verified or approved. The OpenClaw command
-  itself always runs normally.
-- A Hosted request already sent when stop lands cannot be recalled; its delivery
-  acknowledgement may still be recorded locally.
-- If the argument-digest key file is unreadable or invalid when Observa first
-  needs it, Observa sends no evaluations (reported as
-  `argument_digest_key_unavailable`) until the file is valid again or an operator
-  removes it so a new key is created; an invalid file is never silently replaced.
+## Privacy and limits
 
-## Historical 0.8.1 installation and CLI collisions
+- **Local use** — Basic needs no account. There is no per-action governance fee for covered local operations. Private keys, configuration and signed receipts belong on your computer. Paid enrollment and delivery require an authenticated connection.
+- **Coverage** — Only the listed tools in the enrolled main-agent profile are covered. The write example replaces an existing eligible file of up to 4,096 bytes. Direct operating system access, other agents and alternate tools remain outside that scope. Messaging examples use local simulators. Keep real credentials out of the sample.
+- **Evidence** — A local decision is different from independent verification of the outcome. Do not pair OpenClaw 1.9.0 with Lite 0.6.3. Keep a working pair on its supported versions.
 
-For a new installation, use the [verified 0.13.0 release](https://github.com/McphersonAI/mcpherson-governance-openclaw/releases/tag/v0.13.0). The following command records the original 0.8.1 setup for historical reference only.
+## Manual updates and recovery
 
-```sh
-openclaw plugins install clawhub:@mcphersonai/mcpherson-governance-openclaw@0.8.1
-```
+**Keep paid, paired, Guard-active and unrecognized installations on their working version.** A package manager can replace the program before the local checks run. Avoid unqualified updates through `latest`.
 
-Use the release's verified version and artifact identity when performing an
-upgrade. Restart the selected gateway to register the plugin and
-refresh its CLI launchers. Do not reset OpenClaw memory, agents or state.
+**Running 1.7.0 or 1.7.1?** A standalone test can report `TEST_PREFLIGHT_FAILED`. Keep Guard off. Do not reinstall, reset the profile or delete receipts to clear that message. Check the [maintenance notice](https://mcphersonai.com/observa/customer-tests#openclaw-notice).
 
-The stable plugin configuration key is `mcpherson-governance-connector`; it
-intentionally differs from the package name. Existing configuration remains
-under this key.
+Only a stopped, standalone Basic installation in Shadow on 1.7.0, 1.7.1 or 1.8.0 is a candidate for manual program replacement. Verify the package version in your package manager. The 1.7.0 launcher can display `1.6.0`. Stop if you cannot confirm the installation identity. Check [supported versions](https://mcphersonai.com/observa/compatibility) first. If cleared, save a private copy of the complete profile, settings, keys, signed receipts, workspace and original verified program. Stop if any operation is unresolved.
 
-When Observa Local Node owns `observa`, use the namespaced OpenClaw command:
+Replacing the program alone does not make a historical profile eligible for a new purchase. Use the original installation prefix and the exact approved package. Keep the original profile in place. Do not run setup again, `migrate-profile` or `rollback-profile`. Compare the installation identity and signed records, then run the standalone test in Shadow before resuming. If needed, restore only the verified previous program at its original location. Keep the latest customer state intact.
 
-```sh
-observa-openclaw access
-observa-openclaw access status
-observa-openclaw pair
-observa-openclaw status
-observa-openclaw doctor
-observa-openclaw stop
-```
+If a test reports **HOLD** or **UNKNOWN**, stop. Do not retry the action, erase a profile, move credentials or purchase again. Keep the last verified compatible program and the original state. A return to 1.7.x can bring back the preview problem. [Get recovery help](https://mcphersonai.com/observa/troubleshooting#edge-basic-troubleshooting).
 
-The connector never overwrites Local Node, unknown commands or package-manager
-links. It creates `observa-openclaw` alongside the verified OpenClaw launcher when
-that name is available. If either name is occupied or the launcher directory is
-unwritable, gateway diagnostics provide the verified installed CLI's direct
-`node …/observa.mjs` fallback. Namespace failures are recorded, not hidden.
+## Help and technical documentation
 
-## Runtime and evidence boundaries
-
-The tested target is the official OpenClaw `v2026.10.9` source commit
-`8b18b5578f66eab1501cba4cef2310d88bfb9a41`. Its Node engine requirement is
-`>=24.22.1 <25 || >=26.12.1`; qualification uses Node 24.22.1 on macOS arm64.
-A declared Node range is not a test claim for every Node version, platform or
-OpenClaw release. Plugin APIs remain version-pinned and subject to upstream change.
-
-The exact upstream installation is not free of dependency advisories. The
-October 30 audit reports six affected package entries (four high, two moderate),
-including OpenClaw's pinned undici 8.11.2 and zod 4.6.5. This connector adds no npm
-runtime dependencies and does not patch or certify the host. Compatibility tests
-do not establish that untrusted host networking or other OpenClaw features are safe.
-
-The adapter registers supported tool, session and model lifecycle hooks. It does
-not read OpenClaw's private agent/session database or infer execution from the
-configured agent roster. The connector owns a separate `native-v1/evidence.sqlite`
-inside its existing state directory. Signed, chained records and delivery intent
-commit together with full SQLite synchronization. Replay indexes and acceptance
-indexes are verified against signed evidence in one consistent database snapshot.
-
-Before/after tool evidence uses deployment, agent, run, tool-call and tool
-identity. Optional session identities are correlated when present. Missing or
-contradictory identity remains unresolved. A missing, asynchronous or unrecognized
-result is `UNKNOWN`; a tool return does not prove a business outcome. No prompt,
-argument body, result body or raw exception text is stored in the native journal.
-Session identifiers and local run/call references are hashes. The existing closed
-Hosted v2 envelope retains its bounded, screened native run/tool-call identifiers
-for exact execution linkage; those identifiers are part of durable delivery intent.
-
-Supported completed, failed or timed-out observations use the existing Hosted
-`/v1/observations` v2 contract. UNKNOWN outcomes, lifecycle metadata and bound-policy
-evidence remain local. Current Hosted native-v3 is specific to another adapter;
-it does not accept OpenClaw. This connector does not relabel OpenClaw events to
-fit it. Existing receipts and their schemas remain intact.
-
-Delivery completes only after authenticated HTTPS acceptance with the exact
-request hash and a durable local acceptance record. Requests remain bound to the
-capture-time credential, origin and deployment. Re-pairing or credential rotation
-does not silently redirect old evidence. Network failures retain pending evidence
-for retry/restart. The current Hosted route has a five-minute freshness window
-and refuses consumed-nonce/correlation replay: a lost acknowledgement or expired
-request remains unresolved, even if a server row might exist. A 409 is never
-reported as acceptance. These limits prevent a universal eventual-delivery claim.
-
-## First bound operation
-
-**Customer enforcement is disabled by default.** The optional binding currently
-permits isolated synthetic qualification only. It registers one connector-owned
-tool, `observa_bound_write`, for exclusive creation of a bounded synthetic text
-file beneath the connector's `bound-synthetic` directory.
-
-The actual OpenClaw `before_tool_call` hook invokes the unchanged V7 deterministic
-evaluator. The adapter consumes its decision; it does not decide policy itself.
-The vocabulary is ALLOW, DENY, REQUIRE_APPROVAL, ABSTAIN, INDETERMINATE and ERROR.
-Only a valid permit proceeds. A supported interactive host approval is bound to
-the exact request and re-evaluated by V7. `allow-always` is not offered. The tool
-also checks the exact parameter digest and unchanged policy at execution, and
-persists a single-use claim before creating a file. Uncertain crash-after-effect
-claims remain consumed after restart.
-
-Ordinary shell `exec`, file `write`/`edit`/`apply_patch`, other plugin tools, MCP
-routes, native harness tools, subagent tools, gateway commands and external
-processes are **not governed by this policy binding**. A subagent cannot invoke
-this bound tool under an unapproved agent identity, but that does not govern its
-other tools. OpenClaw may expose routes that do not run these hooks; direct access
-to this bound executor still requires its exact unconsumed permit. Neither this
-hook nor its synthetic tests establish comprehensive enforcement or independent
-certification.
-
-Production activation requires separate Control Gate C qualification, explicit
-customer authorization and a separately accepted activation path. This release
-has no production-enforcement switch. V7 evaluator records retain their own
-SIMULATION/NONE posture; the synthetic host binding and actual downstream outcome
-are recorded separately.
-
-## Advanced compatibility
-
-`request-access` remains an alias for `access`; `request-status` remains an alias
-for `access status`. Existing advanced commands remain available: `agents`,
-`agent`, `activity`, `decisions`, `hosted-health`, `identify`, `enable`, `disable`,
-`killswitch`, `lock`, `credential rotate`, `credential recover`, `unpair` and
-`uninstall`. Existing flags and `observa-pair` / `observa-openclaw-ctl` entrypoints
-are retained. Use `<command> --help` for exact options.
-
-`activity` and `decisions` retain their existing receipt/counterfactual views;
-they are not a complete projection of the new native journal. `status` reports
-native evidence integrity and delivery backlog separately. Profile selection and
-state-path safety checks apply to all commands.
-
-Preserve the original 0.7.4 artifact, state directory and any configuration
-backups before an upgrade. Rolling package code back does not require deleting
-native evidence; an older connector simply does not consume the new journal.
-Remove a newly configured synthetic binding from the active configuration before
-using code whose configuration schema predates that field. Do not delete proof,
-credentials, memories, backups or worktrees to repair an installation.
+- [Getting started](https://mcphersonai.com/getting-started) · [OpenClaw guide](https://mcphersonai.com/observa/openclaw) · [Support](https://mcphersonai.com/observa/support)
+- [Technical documentation](https://mcphersonai.com/docs) · [Compatibility](https://mcphersonai.com/observa/compatibility) · [Licensing](https://mcphersonai.com/observa/licensing)
+- [Verified downloads and checksums](https://github.com/McphersonAI/mcpherson-governance-openclaw/releases) · [Release history](https://mcphersonai.com/releases)
+- [Explore Observa](https://mcphersonai.com/observa) · [McPherson AI](https://mcphersonai.com/)
 
 ## License
 
