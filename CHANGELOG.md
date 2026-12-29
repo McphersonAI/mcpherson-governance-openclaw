@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.16.2
+
+Preview a supported file change with one command. Check for an allowed draft and a protected file before enabling Guard. Both plugins include Edge 1.10.2 for manual installation. Existing installations stay in place. Check OpenClaw availability before setup. New purchases and pairing are paused.
+
 ## Governance Connector 0.15.0 and Edge Basic installer 1.9.0
 
 Both downloads contain the same optional Edge program. Choose the standalone installer to try Edge after setup reopens, or the Connector for opt-in observation. Keep an existing Guard, paired or paid profile on its supported version. Installation, permissions, manual updates, supported starting versions and recovery are in the [release guide](release/connector-0.15.0/README.md).

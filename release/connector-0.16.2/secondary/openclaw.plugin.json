@@ -1,0 +1,10 @@
+{
+  "configSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "description": "Export the free Observa Edge installer on OpenClaw 2026.11.6. Preview file changes before enabling Guard. Check setup availability first.",
+  "id": "observa-edge-basic-openclaw",
+  "name": "Observa Edge Basic installer"
+}
