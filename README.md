@@ -20,8 +20,8 @@ Suppose you ask an agent to revise a report. It picks the signed copy instead of
 - **Guard** lets the covered tool replace an eligible draft. It refuses the protected copy and files outside the approved folder.
 - **Local history** lets you check the decision before trying again. Confirm the actual contents separately.
 
-- **Control requests.** Use the [Edge Basic installer](https://clawhub.ai/mcphersonai/plugins/observa-edge-basic-openclaw) 1.10.2 on OpenClaw 2026.11.6. Choose it to prevent unintended changes.
-- **Record activity.** Use the [Governance Connector](https://clawhub.ai/mcphersonai/plugins/mcpherson-governance-connector) 0.16.2 on OpenClaw 2026.10.9. Observation is opt-in. It records supported requests and returns without enabling Guard.
+- **Control requests.** Use the [Edge Basic installer](https://clawhub.ai/mcphersonai/plugins/observa-edge-basic-openclaw) 1.11.0 on OpenClaw 2026.11.6. Choose it to prevent unintended changes.
+- **Record activity.** Use the [Governance Connector](https://clawhub.ai/mcphersonai/plugins/mcpherson-governance-connector) 0.17.0 on OpenClaw 2026.10.9. Observation is opt-in. It records supported requests and returns without enabling Guard.
 
 ## Choose your protection
 
@@ -49,39 +49,27 @@ For example, a single eligible design could let the agent read approved document
 
 **New installations only.** A global install can replace an existing program. If you already have Edge or are unsure, skip the commands and see [Support and recovery](#support-and-recovery).
 
-Use an unused example name. Setup checks the installed version before creating the example. **Stop on any error or mismatch.** The sample stays in Shadow and cannot activate enforcement or purchase a plan.
+Use a new profile name such as `work`. Have a private workspace, an existing permitted folder and a protected path ready. The current eight-tool profile requires a local model endpoint and loopback Telegram and Slack simulators. Never enter live messaging credentials. Stop on any version mismatch or failed check.
 
 For a new Edge setup, use the exact distribution below or choose one of the two plugin guides above. Install only once.
 
 ```sh
-npm install --global --ignore-scripts @mcpherson-ai/observa-edge-basic-openclaw@1.10.2
-observa-edge setup --name demo --sample --require-version 1.10.2
-observa-edge test --name demo
+npm install --global --ignore-scripts @mcpherson-ai/observa-edge-basic-openclaw@1.11.0
+observa-edge setup --name work --require-version 1.11.0
+observa-edge guard --name work
 ```
 
-Look for **PASS** and **SHADOW**. Expect **ALLOW** for reading, replacing, editing and patching the ordinary sample. Replacing the protected sample should show **DENY** because it is on the protected list. Shadow leaves both files unchanged. This checks local readiness only. It does not test a messaging account or activate Guard. No account or purchase is needed for the sample.
+Run each command separately. The installer leaves Guard off. In setup, review your workspace, folders, protected paths and fixed command choice. Type `YES` to create the Shadow profile. Look for **Shadow verified for main** and **Protected replacement DENY**. This verifies local bindings and the protected-path decision without sending messages or changing that file.
 
-Optional diagnostics
+Run the third command only when you want enforcement. With OpenClaw stopped, review the tools, paths and exclusions. Type `GUARD` only if you accept them. Look for **Guard active for the listed tools only** and confirm the listed routes show **GUARD**. Start the main agent using the displayed OpenClaw state and configuration paths. Other profiles remain unchanged.
 
-```sh
-observa-edge preview --name demo --action replace --path area/ordinary
-observa-edge preview --name demo --action replace --path area/protected
-```
+### Check your working profile
 
-Expect **ALLOW** for the ordinary file and **DENY** for the protected file. Neither preview writes a file.
+Use `observa-edge status --name work` to review current coverage and `observa-edge inspect --name work` to check signed activity. Stop the host before returning to preview with `observa-edge shadow --name work`.
 
-### Use your own workspace
+### Optional Shadow example
 
-After clearance, run `observa-edge setup`. Choose a new name such as `reports`. Leave the sample field empty. Follow the prompts for a private workspace, folders, protected paths and supported local services. Use only local simulators for messaging. Never supply live messaging credentials.
-
-With OpenClaw stopped, use the name you chose. Review all eight tools, paths and exceptions before enabling Guard.
-
-```sh
-observa-edge test --name reports
-observa-edge guard --show --name reports
-```
-
-Only after a successful test and a correct review, run `observa-edge guard --name reports` and type `GUARD` to consent. Check `observa-edge status --name reports`. To return to preview, stop the host and run `observa-edge shadow --name reports`.
+For a separate preview, use `observa-edge setup --name demo --sample` followed by `observa-edge test --name demo`. Expect four ordinary file previews to show **ALLOW** and the protected replacement to show **DENY**. This example cannot activate Guard.
 
 ## Compatibility and requirements
 
@@ -107,29 +95,29 @@ For a plugin update, stop activity, preserve the full profile and follow the mat
 
 ### Verify a download
 
-Find the [release assets](https://github.com/McphersonAI/mcpherson-governance-openclaw/releases) for **v0.16.2**. Download the named archive, the matching `.sha256` file and `verification-v0.16.2.json`. The automatically generated source archives are for review. In an empty folder with your chosen files, check just that download.
+Find the [release assets](https://github.com/McphersonAI/mcpherson-governance-openclaw/releases) for **v0.17.0**. Download the named archive, the matching `.sha256` file and `verification-v0.17.0.json`. The automatically generated source archives are for review. In an empty folder with your chosen files, check just that download.
 
 For the Edge installer
 
 ```sh
-shasum -a 256 -c mcphersonai-observa-edge-basic-openclaw-1.10.2.tgz.sha256
+shasum -a 256 -c mcphersonai-observa-edge-basic-openclaw-1.11.0.tgz.sha256
 ```
 
 For the Governance Connector
 
 ```sh
-shasum -a 256 -c mcphersonai-mcpherson-governance-openclaw-0.16.2.tgz.sha256
+shasum -a 256 -c mcphersonai-mcpherson-governance-openclaw-0.17.0.tgz.sha256
 ```
 
 Look for `OK`. Compare the exact hashes with the verification file and this list. Stop on any difference.
 
 ```text
 Edge installer
-7eff90c2169b37db9f44decbe3fc310121e94d3b1339743c959491f5bd173734
+e79ccffbf4f004b543c2d49c2a63ffd90a41d84385324328cc4ff440edb845b2
 Governance Connector
-41f1a96b71097b1a1fa5020848e15e52784db79191e0a401fc839ae70d36950b
+04222b836cc1d902ae9b2fba4c82bcf5c228998fc0c4890a91a101e70ff5b00d
 Embedded Edge npm program
-03363649aabecd682e7675c19def143889adedf4605555efe2d2173e547d17e2
+c4796fcd884825df7d87faf1a46af33dc42cdd3ae5e1d556c62a37e7ac35f03a
 ```
 
 Either package contains the same Edge program. The Connector is optional. Neither follows future npm updates. Follow the relevant listing above for installation, permissions and rollback. Do not install an archive over an existing paid or paired profile.

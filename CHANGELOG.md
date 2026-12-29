@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.17.0
+
+Check a new main profile in Shadow during setup. Review the bound tools and consent separately before enabling Guard. Both plugins include Edge 1.11.0 for manual installation. Existing installations stay in place. Check OpenClaw availability before setup. New purchases and pairing are paused.
+
 ## 0.16.2
 
 Preview a supported file change with one command. Check for an allowed draft and a protected file before enabling Guard. Both plugins include Edge 1.10.2 for manual installation. Existing installations stay in place. Check OpenClaw availability before setup. New purchases and pairing are paused.
