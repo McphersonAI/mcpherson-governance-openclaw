@@ -1,0 +1,31 @@
+{
+  "description": "Export the free Observa Edge installer on OpenClaw 2026.11.6. Preview file changes before enabling Guard. Check setup availability first.",
+  "engines": {
+    "node": "24.22.1"
+  },
+  "keywords": [
+    "openclaw",
+    "observa",
+    "ai-agents",
+    "local-first",
+    "governance",
+    "file-permissions",
+    "guardrails",
+    "edge-basic"
+  ],
+  "license": "SEE LICENSE IN DISTRIBUTION.md",
+  "name": "@mcphersonai/observa-edge-basic-openclaw",
+  "openclaw": {
+    "build": {
+      "openclawVersion": "2026.11.6"
+    },
+    "compat": {
+      "pluginApi": "2026.11.6"
+    },
+    "extensions": [
+      "./index.mjs"
+    ]
+  },
+  "type": "module",
+  "version": "1.10.2"
+}
